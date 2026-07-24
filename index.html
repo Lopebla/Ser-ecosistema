@@ -1,0 +1,3527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ser · Ecosistema de Sanación Interior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3d5a4b">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    /* ============================================================
+       ESTILOS GLOBALES (versión final con todas las mejoras)
+       ============================================================ */
+    :root {
+      --bg: #f7f3ee;
+      --panel: #fffaf4;
+      --primary: #3d5a4b;
+      --secondary: #b88963;
+      --accent: #7a9b8b;
+      --text: #243228;
+      --muted: #66736b;
+      --line: #e7ddd2;
+      --soft: #eef3f0;
+      --white: #ffffff;
+      --danger: #9d5d52;
+      --gold: #d4b48a;
+      --shadow: 0 8px 28px rgba(36, 50, 40, .06);
+      --radius: 18px;
+      --transition: .25s ease;
+      --font-sans: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+      --font-serif: 'Lora', 'Georgia', serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1e2a24;
+      --panel: #2a3a32;
+      --primary: #b8d0c4;
+      --secondary: #d4b48a;
+      --accent: #8fb3a3;
+      --text: #e8f0eb;
+      --muted: #9aaea3;
+      --line: #3d5247;
+      --soft: #2f3f37;
+      --white: #2a3a32;
+      --danger: #c28a7a;
+      --gold: #b88963;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 14px 12px 30px;
+      transition: background-color var(--transition), color var(--transition);
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' opacity='0.06'%3E%3Cpath d='M0 400 Q 150 200 300 400 T 600 400 T 900 400 T 1200 400 L 1200 800 L 0 800 Z' fill='%237a9b8b'/%3E%3Cpath d='M0 500 Q 200 300 400 500 T 800 500 T 1200 500 L 1200 800 L 0 800 Z' fill='%23b88963' opacity='0.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: bottom;
+      transition: opacity var(--transition);
+      animation: ondas 20s ease-in-out infinite alternate;
+    }
+    @keyframes ondas {
+      0% { background-position: bottom left; }
+      100% { background-position: bottom right; }
+    }
+    [data-theme="dark"] body::before {
+      opacity: 0.15;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' opacity='0.15'%3E%3Cpath d='M0 400 Q 150 200 300 400 T 600 400 T 900 400 T 1200 400 L 1200 800 L 0 800 Z' fill='%238fb3a3'/%3E%3Cpath d='M0 500 Q 200 300 400 500 T 800 500 T 1200 500 L 1200 800 L 0 800 Z' fill='%23d4b48a' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== BARRA DE NAVEGACIÓN FIJA (STICKY) ===== */
+    .nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      transition: background var(--transition), border var(--transition);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .nav-sticky .tabs {
+      margin: 0;
+      flex: 1;
+    }
+    .nav-sticky .tabs button {
+      background: transparent;
+      box-shadow: none;
+      border: none;
+      padding: 3px 8px;
+      font-size: .7rem;
+      color: var(--muted);
+    }
+    .nav-sticky .tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+    }
+    .nav-sticky .tabs button:hover:not(.active) { background: var(--soft); }
+    .nav-sticky .acciones-rapidas {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .nav-sticky .acciones-rapidas button {
+      padding: 2px 7px;
+      font-size: .65rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .nav-sticky .acciones-rapidas button:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .nav-sticky .acciones-rapidas button.active-focus {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* ===== MODO ENFOQUE ===== */
+    .modo-enfoque .section:not(#cuadernillo) { display: none !important; }
+    .modo-enfoque .nav-sticky .tabs button:not([data-tab="cuadernillo"]) { display: none; }
+    .modo-enfoque .nav-sticky .acciones-rapidas button:not(#toggleFocus) { display: none; }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 300px;
+    }
+    .toast {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      color: var(--text);
+      font-size: .85rem;
+      animation: toastIn .4s ease, toastOut .4s ease 2.6s forwards;
+      border-left: 4px solid var(--secondary);
+    }
+    .toast.success { border-left-color: var(--accent); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.achievement {
+      border-left-color: var(--gold);
+      background: linear-gradient(135deg, #fcf8f0, #f5edd6);
+      color: #3d5a4b;
+      font-weight: 500;
+      box-shadow: 0 8px 30px rgba(184,137,99,0.25);
+      animation: toastIn .4s ease, toastOut .4s ease 3.6s forwards;
+    }
+    [data-theme="dark"] .toast.achievement {
+      background: linear-gradient(135deg, #2f3f37, #3d5247);
+      color: #e8f0eb;
+      border-left-color: var(--gold);
+    }
+    @keyframes toastIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes toastOut { to { opacity:0; transform: translateY(-10px); } }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #2f4337);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 16px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background var(--transition);
+    }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg, #2f4337, #1a2a22); color: #ffffff; }
+    .hero-left .kicker {
+      display: inline-block;
+      padding: 2px 10px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      font-size: .65rem;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .hero-left h1 {
+      margin: 0 0 2px;
+      font-size: clamp(1.3rem, 2.6vw, 2rem);
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+    }
+    .hero-left .sub {
+      margin: 0 0 2px;
+      color: #dce8e0;
+      font-size: .85rem;
+    }
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .hero-right .pill {
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: .7rem;
+      color: #dce8e0;
+    }
+    .hero-right .pill strong { color: #fff; }
+    .toggle-dark {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 2px 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: .75rem;
+      transition: var(--transition);
+    }
+    .toggle-dark:hover { background: rgba(255,255,255,0.1); }
+
+    /* ===== SELECTOR DE TEMA ===== */
+    .tema-selector {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      transition: background var(--transition), border var(--transition);
+    }
+    .tema-selector label {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+    }
+    .tema-selector select {
+      width: 100%;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      background: var(--white);
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .tema-selector select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(122, 155, 139, .12); }
+    .tema-selector .desc {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .tema-selector .badge-tema {
+      align-self: flex-start;
+      background: var(--soft);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: .65rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      margin-top: 2px;
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .tabs button {
+      border: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      font-size: .78rem;
+      font-family: var(--font-sans);
+    }
+    .tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tabs button:hover:not(.active) { background: var(--soft); }
+    .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* ===== PANELES ===== */
+    .section { display: none; animation: fade .35s ease; }
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .panel { background: #2a3a32; border-color: #3d5247; }
+    .panel h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .panel h3 {
+      margin: 0.6rem 0 0.3rem;
+      color: var(--secondary);
+      font-size: .95rem;
+    }
+    .panel p { margin-bottom: 0.5rem; font-size: .9rem; }
+    .panel ul, .panel ol { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+    .panel li { margin-bottom: 0.2rem; }
+
+    /* ===== FORMULARIOS ===== */
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 6px 0 3px;
+      font-size: .85rem;
+      color: var(--text);
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 14px;
+      padding: 6px 10px;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+      font-family: var(--font-sans);
+      font-size: .9rem;
+    }
+    textarea { min-height: 60px; resize: vertical; font-family: var(--font-serif); }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 155, 139, .10);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: .8rem;
+      font-family: var(--font-sans);
+    }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .primary { background: var(--primary); color: #fff; }
+    .primary:hover { background: #2f4337; }
+    .secondary { background: var(--soft); color: var(--text); border: 1px solid var(--line); }
+    .secondary:hover { background: #e2e8e3; }
+    .danger { background: var(--danger); color: #fff; }
+    .danger:hover { background: #7f4d43; }
+    .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+    .ghost:hover { background: var(--soft); }
+    .gold { background: var(--gold); color: var(--text); }
+    .gold:hover { background: #c4a074; }
+
+    /* ===== CONTADOR DE CARACTERES ===== */
+    .char-counter {
+      text-align: right;
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* ===== NOTAS Y LISTAS ===== */
+    .notes-list { display: grid; gap: 8px; margin-top: 8px; }
+    .note {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border var(--transition);
+    }
+    .note-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
+    .tag {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: .65rem;
+      color: var(--muted);
+    }
+    .meta { font-size: .75rem; color: var(--muted); }
+    .empty {
+      padding: 12px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+      background: #fcfaf7;
+      font-size: .85rem;
+      transition: background var(--transition), border var(--transition), color var(--transition);
+    }
+
+    /* ===== PROGRESO ===== */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .stat { background: #2a3a32; border-color: #3d5247; }
+    [data-theme="dark"] .stat .value { color: #e8f0eb; }
+    [data-theme="dark"] .stat .label { color: #9aaea3; }
+    [data-theme="dark"] .stat .desc { color: #9aaea3; }
+    .stat .label { font-size: .65rem; color: var(--muted); margin-bottom: 1px; text-transform: uppercase; letter-spacing: .04em; }
+    .stat .value { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+    .stat .desc { font-size: .65rem; color: var(--muted); margin-top: 1px; }
+
+    .progress-item {
+      border: 1px solid var(--line);
+      background: #fcfaf7;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      transition: background var(--transition), border var(--transition);
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .progress-head .title { font-weight: 600; font-size: .85rem; color: var(--text); }
+    .progress-head .percent { font-size: .75rem; color: var(--muted); font-weight: 500; }
+    .progress-bar { height: 5px; background: var(--line); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--secondary)); border-radius: 999px; transition: width .6s ease; }
+
+    /* ===== ANCLA DIARIA ===== */
+    .ancla-container {
+      background: linear-gradient(135deg, rgba(122,155,139,.08), rgba(184,137,99,.08));
+      border-radius: 14px;
+      padding: 10px 14px;
+      border-left: 4px solid var(--secondary);
+      transition: background var(--transition), border var(--transition);
+      margin-bottom: 4px;
+    }
+    .ancla-frase { font-size: .95rem; font-style: italic; color: var(--text); font-family: var(--font-serif); }
+    .ancla-fuente { font-size: .65rem; color: var(--muted); margin-top: 2px; }
+
+    /* ===== TERMÓMETRO ===== */
+    .termometro {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+    .termometro input[type="range"] {
+      flex: 1;
+      min-width: 80px;
+      height: 5px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--line);
+      border-radius: 999px;
+      outline: none;
+      transition: background var(--transition);
+    }
+    .termometro input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--secondary);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .termometro input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+    .termometro input[type="range"]::-moz-range-thumb {
+      width: 14px; height: 14px; border-radius: 50%; background: var(--secondary); cursor: pointer; border: none;
+    }
+    .termometro .valor { font-weight: 700; color: var(--primary); min-width: 22px; font-size: .9rem; text-align: center; }
+
+    /* ===== CALENDARIO ===== */
+    .calendario {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin: 6px 0;
+    }
+    .calendario .dia {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .calendario .dia.con-nota { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .calendario .dia.hoy { border: 2px solid var(--secondary); font-weight: 700; }
+
+    /* ===== LOGROS ===== */
+    .logros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .logro-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .logro-item.bloqueado { opacity: 0.4; filter: grayscale(0.6); }
+    .logro-item .icono { font-size: 1.8rem; display: block; margin-bottom: 3px; }
+    .logro-item .nombre { font-weight: 600; color: var(--primary); font-size: .85rem; }
+    .logro-item .desc { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+    .logro-item .fecha { font-size: .6rem; color: var(--muted); margin-top: 4px; border-top: 1px solid var(--line); padding-top: 3px; }
+
+    /* ===== VALORES ===== */
+    .valores-container { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+    .valor-chip {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: .75rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background var(--transition), border var(--transition), color var(--transition);
+    }
+    .valor-chip .eliminar { cursor: pointer; color: var(--muted); font-weight: 700; margin-left: 3px; }
+    .valor-chip .eliminar:hover { color: var(--danger); }
+
+    /* ===== PRÁCTICAS ===== */
+    .practica-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .practica-card { background: var(--panel); border-color: var(--line); }
+    .practica-card h4 { margin: 0 0 3px; color: var(--primary); font-size: .95rem; }
+    .practica-card p { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+    .practica-card .btn-practica {
+      background: var(--secondary); color: #fff; border: none; padding: 3px 10px; border-radius: 999px; cursor: pointer; font-weight: 600; transition: var(--transition);
+    }
+    .practica-card .btn-practica:hover { background: var(--primary); }
+    .practica-card .timer { font-size: 1rem; font-weight: 700; color: var(--primary); margin-top: 3px; }
+
+    /* ===== ESTADÍSTICAS SEMANALES ===== */
+    .stats-semanal { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; justify-content: center; }
+    .stats-semanal .bar-wrapper { display: flex; flex-direction: column; align-items: center; width: 28px; }
+    .stats-semanal .bar-wrapper .bar { width: 18px; background: var(--accent); border-radius: 3px 3px 0 0; transition: height .6s ease; min-height: 3px; }
+    .stats-semanal .bar-wrapper .label { font-size: .55rem; color: var(--muted); margin-top: 1px; }
+    .stats-semanal .bar-wrapper .value { font-size: .55rem; font-weight: 600; color: var(--text); }
+
+    /* ===== METAS ===== */
+    .meta-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .meta-item { background: var(--panel); border-color: var(--line); }
+    .meta-item .info { flex: 1; }
+    .meta-item .info strong { color: var(--primary); font-size: .85rem; }
+    .meta-item .info .progreso-meta { font-size: .75rem; color: var(--muted); }
+    .meta-item .acciones-meta button { padding: 2px 8px; font-size: .7rem; }
+
+    /* ===== WHATSAPP PREVIEW ===== */
+    .preview-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      min-height: 60px;
+      white-space: pre-wrap;
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] #waPreview, [data-theme="dark"] .preview-box {
+      background: var(--panel) !important;
+      color: var(--text) !important;
+      border-color: var(--line) !important;
+    }
+
+    /* ===== EXPORTACIÓN/IMPORTACIÓN ===== */
+    .file-input-wrapper { position: relative; display: inline-block; }
+    .file-input-wrapper input[type="file"] {
+      position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line);
+      text-align: center; color: var(--muted); font-size: .75rem;
+      transition: border var(--transition), color var(--transition);
+    }
+    .footer a { color: var(--primary); text-decoration: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 680px) {
+      .row { grid-template-columns: 1fr; }
+      .hero { padding: 12px 12px; flex-direction: column; align-items: flex-start; }
+      .hero-right { width: 100%; justify-content: flex-start; margin-top: 4px; }
+      .tabs button { flex: 1 1 auto; font-size: .7rem; padding: 3px 8px; }
+      .summary { grid-template-columns: 1fr 1fr; }
+      .tema-selector { padding: 6px 10px; flex-direction: column; align-items: stretch; }
+      .calendario .dia { font-size: .5rem; }
+      .toast-container { bottom: 12px; right: 12px; max-width: 240px; }
+      .logros-grid { grid-template-columns: 1fr 1fr; }
+      .nav-sticky { flex-direction: column; align-items: stretch; padding: 3px 8px; }
+      .nav-sticky .tabs { justify-content: center; }
+      .nav-sticky .acciones-rapidas { justify-content: center; }
+      .panel { padding: 10px 12px; }
+      .panel h2 { font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-left h1 { font-size: 1.1rem; }
+      .hero-left .sub { font-size: .75rem; }
+      .hero-right .pill { font-size: .6rem; padding: 1px 6px; }
+      .tabs button { font-size: .65rem; padding: 2px 6px; }
+      .stat .value { font-size: .9rem; }
+      .logros-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ESTILOS PARA IMPRESIÓN (PDF) ===== */
+    @media print {
+      .nav-sticky, .toggle-dark, .tema-selector, .tabs, .actions, .btn-practica, .file-input-wrapper, #toggleFocus, .acciones-rapidas { display: none !important; }
+      .section { display: block !important; }
+      body { background: #fff; padding: 0.2in; }
+      .panel { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      .hero { background: #3d5a4b !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .stat, .note, .logro-item, .practica-card, .meta-item { background: #fff !important; border: 1px solid #ccc; }
+    }
+
+    .recordatorio-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--gold);
+      margin-bottom: 10px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border var(--transition), color var(--transition);
+    }
+    [data-theme="dark"] .recordatorio-box { background: var(--panel); border-color: var(--gold); color: var(--text); }
+
+    /* ===== SELECTOR DE ESTADO ===== */
+    .selector-estado { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+    .selector-estado .estado-btn {
+      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft);
+      color: var(--muted); cursor: pointer; font-size: .75rem; transition: var(--transition);
+    }
+    .selector-estado .estado-btn.active-estado { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .selector-estado .estado-btn:hover:not(.active-estado) { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .practica-recomendada {
+      background: var(--soft); border-radius: 14px; padding: 8px 12px; margin-top: 4px;
+      border-left: 4px solid var(--secondary); transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .practica-recomendada { background: var(--panel); border-color: var(--gold); }
+    .practica-recomendada .titulo { font-weight: 600; color: var(--primary); font-size: .85rem; }
+    .practica-recomendada .desc { font-size: .8rem; color: var(--muted); }
+
+    /* ===== TESTS ===== */
+    .test-pregunta {
+      margin: 6px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .test-pregunta .pregunta-texto { flex: 1; font-size: .88rem; }
+    .test-pregunta .opciones { display: flex; gap: 2px; }
+    .test-pregunta .opciones label {
+      font-size: .7rem;
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      cursor: pointer;
+      margin: 0;
+      font-weight: 400;
+    }
+    .test-pregunta .opciones input[type="radio"] { width: auto; margin: 0; accent-color: var(--secondary); }
+    .test-resultado .barra-resultado {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 3px 0;
+    }
+    .test-resultado .barra-resultado .etiqueta { width: 60px; font-size: .75rem; }
+    .test-resultado .barra-resultado .barra {
+      flex: 1; height: 14px; background: var(--soft); border-radius: 999px; overflow: hidden;
+    }
+    .test-resultado .barra-resultado .barra .relleno {
+      height: 100%; border-radius: 999px; transition: width .8s ease;
+    }
+    .test-resultado .barra-resultado .valor { font-size: .75rem; font-weight: 600; min-width: 25px; }
+    .test-resultado .barra-resultado .nivel { font-size: .65rem; color: var(--muted); min-width: 35px; }
+    .test-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .test-selector button {
+      padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft);
+      cursor: pointer; font-weight: 600; color: var(--muted); transition: var(--transition);
+      font-size: .8rem;
+    }
+    .test-selector button.active-test { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .test-selector button:hover:not(.active-test) { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* ===== ESTRUCTURA (meditaciones y tarjetas) ===== */
+    .meditacion-item, .tarjeta-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+      transition: background var(--transition), border var(--transition);
+    }
+    [data-theme="dark"] .meditacion-item, [data-theme="dark"] .tarjeta-item { background: var(--panel); border-color: var(--line); }
+    .meditacion-item h4, .tarjeta-item h4 { margin: 0 0 3px; color: var(--primary); font-size: .95rem; }
+    .meditacion-item p, .tarjeta-item p { font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+    .flashcard-container {
+      margin-top: 6px;
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px;
+      display: none;
+    }
+    .flashcard-container .card {
+      font-size: 1rem;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .flashcard-container .controls { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .flashcard-container .controls button { padding: 3px 10px; font-size: .75rem; }
+  </style>
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <div class="app" id="app">
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="kicker">✦ Tu espacio interior</div>
+        <h1>Ser</h1>
+        <div class="sub">Ecosistema de sanación y autoconocimiento</div>
+      </div>
+      <div class="hero-right">
+        <button class="toggle-dark" id="toggleDark" aria-label="Alternar modo oscuro">🌙</button>
+        <span class="pill">Fase: <strong id="heroFase">—</strong></span>
+        <span class="pill">Notas: <strong id="heroNotas">0</strong></span>
+        <span class="pill">Días de presencia: <strong id="heroRacha">0</strong></span>
+      </div>
+    </header>
+
+    <!-- ===== BARRA DE NAVEGACIÓN FIJA ===== -->
+    <nav class="nav-sticky" id="navSticky">
+      <div class="tabs" role="tablist" aria-label="Navegación rápida">
+        <button class="active" data-tab="dashboard" role="tab" aria-selected="true" aria-label="Ir a Dashboard">📊</button>
+        <button data-tab="cuadernillo" role="tab" aria-selected="false" aria-label="Ir a Cuadernillo">📝</button>
+        <button data-tab="progreso" role="tab" aria-selected="false" aria-label="Ir a Progreso">📈</button>
+        <button data-tab="practicas" role="tab" aria-selected="false" aria-label="Ir a Prácticas">🧘</button>
+        <button data-tab="whatsapp" role="tab" aria-selected="false" aria-label="Ir a WhatsApp">💬</button>
+        <button data-tab="diario" role="tab" aria-selected="false" aria-label="Ir a Diario">📖</button>
+        <button data-tab="logros" role="tab" aria-selected="false" aria-label="Ir a Logros">🏆</button>
+        <button data-tab="tests" role="tab" aria-selected="false" aria-label="Ir a Tests">🧪</button>
+        <button data-tab="estructura" role="tab" aria-selected="false" aria-label="Ir a Estructura">🧩</button>
+        <button data-tab="temas" role="tab" aria-selected="false" aria-label="Ir a Configuración de temas">⚙️</button>
+      </div>
+      <div class="acciones-rapidas">
+        <button id="toggleFocus" title="Modo enfoque (solo cuadernillo)" aria-label="Activar o desactivar modo enfoque">🎯</button>
+        <button id="exportPDF" title="Exportar a PDF" aria-label="Exportar a PDF">📄</button>
+      </div>
+    </nav>
+
+    <!-- ===== SELECTOR DE TEMA ===== -->
+    <section class="tema-selector" id="temaSelector" aria-label="Selector de tema de trabajo">
+      <label for="temaSelect">🌱 Para comenzar: selecciona un Tema de trabajo</label>
+      <select id="temaSelect"></select>
+      <span class="desc" id="temaDesc">Selecciona un área para comenzar tu proceso</span>
+      <span class="badge-tema" id="temaBadge">Activo</span>
+    </section>
+
+    <!-- ===== TABS PRINCIPALES ===== -->
+    <nav class="tabs" role="tablist" aria-label="Navegación principal" id="tabsPrincipal">
+      <button class="active" data-tab="dashboard" role="tab" aria-selected="true">📊 Dashboard</button>
+      <button data-tab="cuadernillo" role="tab" aria-selected="false">📝 Cuadernillo</button>
+      <button data-tab="progreso" role="tab" aria-selected="false">📈 Progreso</button>
+      <button data-tab="practicas" role="tab" aria-selected="false">🧘 Prácticas</button>
+      <button data-tab="whatsapp" role="tab" aria-selected="false">💬 WhatsApp</button>
+      <button data-tab="diario" role="tab" aria-selected="false">📖 Diario</button>
+      <button data-tab="logros" role="tab" aria-selected="false">🏆 Logros</button>
+      <button data-tab="tests" role="tab" aria-selected="false">🧪 Tests</button>
+      <button data-tab="estructura" role="tab" aria-selected="false">🧩 Estructura</button>
+      <button data-tab="temas" role="tab" aria-selected="false">⚙️ Temas</button>
+    </nav>
+
+    <!-- ============================================================
+         SECCIÓN 1: DASHBOARD
+         ============================================================ -->
+    <section id="dashboard" class="section active" role="tabpanel" aria-labelledby="dashboard-tab">
+      <div class="ancla-container" id="anclaDiaria">
+        <div class="ancla-frase" id="anclaFrase">"La respiración es el puente entre el cuerpo y la mente."</div>
+        <div class="ancla-fuente" id="anclaFuente">— Ancla de hoy · Estabilización</div>
+      </div>
+
+      <div id="recordatorioContainer" style="display:none;">
+        <div class="recordatorio-box">
+          <span style="font-size:1.1rem; margin-right:6px;">🕊️</span>
+          <strong>Hoy no pudiste, y está bien.</strong> La sanación no es lineal. Mañana es un nuevo comienzo.
+          <span style="display:block; font-size:.75rem; color:var(--muted); margin-top:2px;">— Tu proceso es válido aunque hoy solo respires.</span>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Resumen del proceso</h2>
+        <div class="summary" id="dashSummary">
+          <div class="stat"><div class="label">Avance</div><div class="value" id="dashGlobal">0%</div><div class="desc">Según fases</div></div>
+          <div class="stat"><div class="label">Notas</div><div class="value" id="dashNotas">0</div><div class="desc">Registros guardados</div></div>
+          <div class="stat"><div class="label">Días de presencia</div><div class="value" id="dashRacha">0</div><div class="desc">Días consecutivos</div></div>
+          <div class="stat"><div class="label">Clima interno dominante</div><div class="value" id="dashDominante">—</div><div class="desc">Más frecuente</div></div>
+        </div>
+        <p><strong>Última nota:</strong> <span id="dashUltima">—</span></p>
+        <p><strong>Fase actual:</strong> <span id="dashFase">—</span></p>
+
+        <!-- Selector de estado (Estados del Ser) -->
+        <div id="selectorEstadoContainer" style="margin-top:8px; border-top:1px solid var(--line); padding-top:8px; display:none;">
+          <label style="font-weight:500; font-size:.8rem;">🌀 Estado actual (elige el que más resuene hoy)</label>
+          <div class="selector-estado" id="selectorEstado">
+            <button class="estado-btn" data-estado="Supervivencia">🔴 Supervivencia</button>
+            <button class="estado-btn" data-estado="Reactividad">🟠 Reactividad</button>
+            <button class="estado-btn" data-estado="Regulación">🟢 Regulación</button>
+            <button class="estado-btn" data-estado="Conexión">🔵 Conexión</button>
+            <button class="estado-btn" data-estado="Trascendencia">🟣 Trascendencia</button>
+          </div>
+          <div id="practicaRecomendada" class="practica-recomendada" style="display:none;">
+            <div class="titulo">✨ Práctica recomendada para este estado</div>
+            <div class="desc" id="practicaDesc">Selecciona un estado para ver una práctica sugerida.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px; border-top:1px solid var(--line); padding-top:8px;">
+          <label style="font-weight:500; font-size:.8rem;">🧭 Brújula de Valores</label>
+          <p style="font-size:.75rem; color:var(--muted);">Define hasta 5 valores que guíen tu proceso (ej. Conexión, Autenticidad, Serenidad).</p>
+          <div class="valores-container" id="valoresContainer"></div>
+          <div style="display:flex; gap:4px; margin-top:3px;">
+            <input type="text" id="nuevoValor" placeholder="Añadir valor..." style="flex:1; padding:4px 8px; border-radius:40px; border:1px solid var(--line); background:var(--white); color:var(--text); font-size:.8rem;">
+            <button class="secondary" id="agregarValor" style="padding:3px 10px; font-size:.7rem;">➕</button>
+          </div>
+        </div>
+
+        <div style="margin-top:8px; border-top:1px solid var(--line); padding-top:8px;">
+          <label style="font-weight:500; font-size:.8rem;">🌡️ ¿Cómo te sientes hoy? (opcional)</label>
+          <div class="termometro">
+            <span style="font-size:.65rem; color:var(--muted);">1</span>
+            <input type="range" id="termometro" min="1" max="10" value="5" />
+            <span style="font-size:.65rem; color:var(--muted);">10</span>
+            <span class="valor" id="termometroValor">5</span>
+            <button class="secondary" id="guardarTermometro" style="padding:2px 8px; font-size:.65rem;">Guardar</button>
+          </div>
+          <div id="ultimoTermometro" style="font-size:.75rem; color:var(--muted); margin-top:1px;"></div>
+        </div>
+
+        <div style="margin-top:8px; border-top:1px solid var(--line); padding-top:8px;">
+          <label style="font-weight:500; font-size:.8rem;">💞 Pregunta semanal para la pareja</label>
+          <div style="background:var(--soft); border-radius:14px; padding:10px; margin-top:3px;">
+            <p style="margin:0; font-style:italic; font-family:var(--font-serif); font-size:.9rem;" id="preguntaTexto">"¿Qué necesito de ti esta semana para sentirme seguro?"</p>
+            <div class="actions" style="margin-top:4px;">
+              <button class="secondary" id="cambiarPregunta" style="padding:2px 8px; font-size:.65rem;">🔄 Otra pregunta</button>
+              <button class="secondary" id="exportarPregunta" style="padding:2px 8px; font-size:.65rem;">💬 Compartir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Acceso rápido</h2>
+        <div class="actions">
+          <button class="primary" onclick="switchTab('cuadernillo')">📝 Nueva nota</button>
+          <button class="secondary" onclick="switchTab('progreso')">📈 Ver progreso</button>
+          <button class="secondary" onclick="switchTab('practicas')">🧘 Prácticas</button>
+          <button class="secondary" onclick="switchTab('whatsapp')">💬 Exportar</button>
+          <button class="secondary" onclick="switchTab('diario')">📖 Diario</button>
+          <button class="secondary" onclick="switchTab('logros')">🏆 Logros</button>
+          <button class="secondary" onclick="switchTab('tests')">🧪 Tests</button>
+          <button class="secondary" id="btnIrTema" type="button" style="background: var(--soft); border: 1px solid var(--line);">🌱 Ir a tema</button>
+        </div>
+        <div style="margin-top:8px; background:var(--soft); border-radius:14px; padding:10px; border-left:4px solid var(--secondary); font-size:.85rem;">
+          <p style="margin:0;">
+            <strong>📌 ¿No sabes por dónde empezar?</strong> 
+            Elige un tema arriba, ve al Cuadernillo y registra tu primera nota. Todo lo que escribas queda solo en tu navegador.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 2: CUADERNILLO
+         ============================================================ -->
+    <section id="cuadernillo" class="section" role="tabpanel" aria-labelledby="cuadernillo-tab">
+      <section class="panel">
+        <h2>Cuadernillo · <span id="cuadernilloTema">—</span></h2>
+        <form id="noteForm">
+          <div class="row">
+            <div>
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" required />
+            </div>
+            <div>
+              <label for="fase">Fase</label>
+              <select id="fase" required></select>
+            </div>
+          </div>
+          <div>
+            <label for="categoria">Clima interno / Categoría</label>
+            <select id="categoria" required></select>
+          </div>
+          <label for="estado">Estado / Nivel</label>
+          <input type="text" id="estado" placeholder="Ej: ansiedad 7/10, calma, tristeza..." required />
+          <label for="detonante">Detonante o situación</label>
+          <input type="text" id="detonante" placeholder="¿Qué activó esta experiencia?" required />
+          <label for="cuerpo">Respuesta del cuerpo</label>
+          <input type="text" id="cuerpo" placeholder="Sensaciones físicas (tensión, opresión, calor...)" required />
+          <label for="respuesta">Respuesta del adulto</label>
+          <textarea id="respuesta" placeholder="¿Qué hizo o dijo tu parte consciente?" required></textarea>
+          <div class="char-counter" id="respuestaCounter">0 / 500</div>
+          <label for="aprendizaje">Aprendizaje</label>
+          <textarea id="aprendizaje" placeholder="¿Qué te llevas de esta experiencia?" required></textarea>
+          <div class="char-counter" id="aprendizajeCounter">0 / 500</div>
+          <label for="pareja">Nota para la pareja (opcional)</label>
+          <textarea id="pareja" placeholder="Acuerdo, observación o mensaje para compartir"></textarea>
+          <div class="char-counter" id="parejaCounter">0 / 500</div>
+          <div class="actions">
+            <button type="button" class="secondary" id="btnDesfusionCuadernillo" style="font-size:.7rem;">🧠 Reformular pensamiento</button>
+            <button class="primary" type="submit" id="saveBtn">Guardar nota</button>
+            <button class="secondary" type="button" id="clearBtn">Limpiar</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Notas registradas</h2>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 3: PROGRESO
+         ============================================================ -->
+    <section id="progreso" class="section" role="tabpanel" aria-labelledby="progreso-tab">
+      <section class="panel">
+        <h2>Estadísticas · <span id="progresoTema">—</span></h2>
+        <div class="summary" id="progSummary">
+          <div class="stat"><div class="label">Avance</div><div class="value" id="progGlobal">0%</div><div class="desc">Según fases</div></div>
+          <div class="stat"><div class="label">Notas</div><div class="value" id="progNotas">0</div><div class="desc">Registros</div></div>
+          <div class="stat"><div class="label">Días de presencia</div><div class="value" id="progRacha">0</div><div class="desc">Consecutivos</div></div>
+          <div class="stat"><div class="label">Clima interno dominante</div><div class="value" id="progDominante">—</div><div class="desc">Más frecuente</div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>📊 Notas por día (última semana)</h3>
+        <div id="statsSemanalContainer" class="stats-semanal"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🗓️ Mapa de progreso</h2>
+        <p style="color:var(--muted); font-size:.8rem;">Cada punto representa un día con al menos una nota registrada.</p>
+        <div id="calendarioContainer" class="calendario"></div>
+        <div style="margin-top:4px; display:flex; gap:8px; flex-wrap:wrap; font-size:.7rem; color:var(--muted);">
+          <span>● <span style="color:var(--accent);">Día con nota</span></span>
+          <span>○ <span>Día sin nota</span></span>
+          <span>◉ <span style="color:var(--secondary);">Hoy</span></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Progreso por fase</h2>
+        <div id="phaseProgress"></div>
+      </section>
+      <section class="panel">
+        <h2>Frecuencia por clima interno</h2>
+        <div id="categoryFrequency"></div>
+      </section>
+      <section class="panel">
+        <h2>Últimas entradas</h2>
+        <div id="timeline" class="notes-list"></div>
+      </section>
+
+      <section class="panel">
+        <h3>🎯 Metas semanales</h3>
+        <p style="color:var(--muted); font-size:.8rem;">Define una meta para esta semana y haz seguimiento.</p>
+        <div style="display:flex; gap:4px; margin-bottom:6px;">
+          <input type="number" id="metaInput" placeholder="Nº de notas" min="1" max="20" style="flex:1; padding:4px 8px; border-radius:40px; border:1px solid var(--line); background:var(--white); color:var(--text); font-size:.8rem;">
+          <button class="primary" id="setMetaBtn" style="padding:3px 10px; font-size:.7rem;">Establecer</button>
+        </div>
+        <div id="metaContainer"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 4: PRÁCTICAS
+         ============================================================ -->
+    <section id="practicas" class="section" role="tabpanel" aria-labelledby="practicas-tab">
+      <section class="panel">
+        <h2>🧘 Prácticas guiadas</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Ejercicios breves para acompañar tu proceso de sanación.</p>
+
+        <div class="practica-card">
+          <h4>🌬️ Respiración diafragmática</h4>
+          <p>Inhala profundamente por la nariz sintiendo cómo se expande tu abdomen, exhala lentamente por la boca. Repite durante 2 minutos.</p>
+          <button class="btn-practica" data-practica="respiracion">Iniciar (2 min)</button>
+          <div class="timer" id="timer-respiracion"></div>
+        </div>
+
+        <div class="practica-card">
+          <h4>🧘 Escaneo corporal</h4>
+          <p>Recorre mentalmente cada parte de tu cuerpo, desde los pies hasta la cabeza, relajando conscientemente cada zona.</p>
+          <button class="btn-practica" data-practica="escaneo">Iniciar (3 min)</button>
+          <div class="timer" id="timer-escaneo"></div>
+        </div>
+
+        <div class="practica-card">
+          <h4>🌱 Enraizamiento</h4>
+          <p>Siéntate con los pies firmes en el suelo. Siente la conexión con la tierra y visualiza cómo te anclas al presente.</p>
+          <button class="btn-practica" data-practica="enraizamiento">Iniciar (1 min)</button>
+          <div class="timer" id="timer-enraizamiento"></div>
+        </div>
+
+        <div class="practica-card">
+          <h4>🤲 Autoabrazo mariposa</h4>
+          <p>Cruza los brazos sobre el pecho y da golpecitos alternos en los hombros, como un abrazo. Útil para momentos de ansiedad.</p>
+          <button class="btn-practica" data-practica="autoabrazo">Iniciar (1 min)</button>
+          <div class="timer" id="timer-autoabrazo"></div>
+        </div>
+
+        <div class="practica-card">
+          <h4>🕯️ Visualización del niño interior</h4>
+          <p>Imagina a tu niño interior. Acércate a él con ternura, escúchalo y ofrécele palabras de consuelo y seguridad.</p>
+          <button class="btn-practica" data-practica="visualizacion">Iniciar (3 min)</button>
+          <div class="timer" id="timer-visualizacion"></div>
+        </div>
+
+        <div class="practica-card">
+          <h4>🙏 Gratitud consciente</h4>
+          <p>Cierra los ojos y recuerda tres cosas por las que estás agradecido hoy. Siéntelas con intensidad.</p>
+          <button class="btn-practica" data-practica="gratitud">Iniciar (2 min)</button>
+          <div class="timer" id="timer-gratitud"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 5: WHATSAPP
+         ============================================================ -->
+    <section id="whatsapp" class="section" role="tabpanel" aria-labelledby="whatsapp-tab">
+      <section class="panel">
+        <h2>Exportar a WhatsApp</h2>
+        <label for="waTipo">Tipo de exportación</label>
+        <select id="waTipo">
+          <option value="nota">Nota individual</option>
+          <option value="pareja">Nota de pareja</option>
+          <option value="semanal">Resumen semanal</option>
+          <option value="progreso">Estado de progreso</option>
+        </select>
+        <label for="waTitulo">Título</label>
+        <input type="text" id="waTitulo" placeholder="Ej: Seguimiento del día" />
+        <label for="waContenido">Contenido</label>
+        <textarea id="waContenido" placeholder="Escribe aquí el texto a exportar o carga una nota existente."></textarea>
+        <div class="actions">
+          <button class="primary" id="waBuild">Generar vista</button>
+          <button class="secondary" id="waCopy">Copiar texto</button>
+          <button class="secondary" id="waOpen">Abrir WhatsApp</button>
+          <button class="danger" id="waClear">Limpiar</button>
+        </div>
+        <label style="margin-top:6px;">Cargar nota existente:</label>
+        <select id="waNoteSelect"></select>
+        <button class="secondary" id="waLoadNote">Cargar nota</button>
+      </section>
+      <section class="panel">
+        <h2>Vista previa</h2>
+        <div id="waPreview" class="preview-box"><div class="empty">Aquí aparecerá el texto listo para compartir.</div></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 6: DIARIO
+         ============================================================ -->
+    <section id="diario" class="section" role="tabpanel" aria-labelledby="diario-tab">
+      <section class="panel">
+        <h2>📖 Diario de reflexión y gratitud</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Escribe libremente o responde a las preguntas guiadas según tu fase actual.</p>
+        <form id="diarioForm">
+          <label for="diarioFecha">Fecha</label>
+          <input type="date" id="diarioFecha" required />
+
+          <label for="diarioPregunta">Pregunta guiada (según tu fase)</label>
+          <div id="preguntaGuiada" style="background:var(--soft); border-radius:14px; padding:8px; margin-bottom:3px; font-style:italic; color:var(--primary); font-size:.85rem;">
+            — Selecciona una fase para ver la pregunta —
+          </div>
+          <textarea id="diarioPreguntaRespuesta" placeholder="Escribe tu respuesta a la pregunta..." rows="2"></textarea>
+          <div class="char-counter" id="diarioPreguntaCounter">0 / 500</div>
+
+          <label for="diarioTexto">Tu reflexión libre</label>
+          <textarea id="diarioTexto" placeholder="Escribe aquí lo que sientas..." rows="3"></textarea>
+          <div class="char-counter" id="diarioTextoCounter">0 / 1000</div>
+
+          <div class="actions" style="margin:3px 0;">
+            <button type="button" class="secondary" id="btnDesfusionDiario" style="font-size:.7rem;">🧠 Reformular pensamiento (desfusión)</button>
+          </div>
+          <label for="diarioGratitud">🙏 3 cosas por las que estoy agradecido hoy</label>
+          <textarea id="diarioGratitud" placeholder="Ej: 1. El sol de esta mañana. 2. La llamada de un amigo. 3. Mi respiración." rows="2"></textarea>
+          <div class="char-counter" id="diarioGratitudCounter">0 / 300</div>
+
+          <div class="actions">
+            <button class="primary" type="submit">Guardar reflexión</button>
+            <button class="secondary" type="button" id="diarioClear">Limpiar</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Mis reflexiones</h2>
+        <div id="diarioList" class="notes-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 7: LOGROS
+         ============================================================ -->
+    <section id="logros" class="section" role="tabpanel" aria-labelledby="logros-tab">
+      <section class="panel">
+        <h2>🏆 Mis Logros</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Cada logro representa un paso en tu camino interior. Sigue así.</p>
+        <div id="logrosList" class="logros-grid"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 8: TESTS
+         ============================================================ -->
+    <section id="tests" class="section" role="tabpanel" aria-labelledby="tests-tab">
+      <section class="panel">
+        <h2>🧪 Tests de autoconocimiento</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Elige un test para conocerte mejor. Los resultados se guardan para que puedas ver tu evolución.</p>
+
+        <div class="test-selector" id="testSelector">
+          <!-- Se genera con JavaScript -->
+        </div>
+
+        <div id="testContainer" style="margin-top:8px;">
+          <!-- Se renderiza con JavaScript -->
+        </div>
+
+        <div id="testResultado" style="display:none; margin-top:8px;">
+          <h3>📊 Tus resultados</h3>
+          <div id="testGrafico" class="test-resultado" style="margin:6px 0;"></div>
+          <div id="testResumen" style="margin:6px 0; font-family:var(--font-serif); font-size:.9rem;"></div>
+          <div class="actions">
+            <button class="primary" id="btnIrCuadernilloTest">📝 Ir al Cuadernillo</button>
+            <button class="secondary" id="btnReiniciarTest">🔄 Repetir test</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 9: ESTRUCTURA (nuevo)
+         ============================================================ -->
+    <section id="estructura" class="section" role="tabpanel" aria-labelledby="estructura-tab">
+      <section class="panel">
+        <h2>🧩 Estructura del sistema</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Importa o exporta la estructura del sistema (temas, tests, meditaciones, tarjetas y estilos). Esto no afecta a tus datos personales.</p>
+        <div class="actions">
+          <button class="primary" id="exportarEstructuraBtn">📤 Exportar estructura</button>
+          <div class="file-input-wrapper">
+            <button class="secondary">📥 Importar estructura</button>
+            <input type="file" id="importarEstructuraInput" accept=".json" />
+          </div>
+        </div>
+        <div id="estructuraStatus" style="margin-top:6px; font-size:.8rem; color:var(--muted);"></div>
+      </section>
+      <section class="panel">
+        <h3>🧘 Meditaciones instaladas</h3>
+        <div id="meditacionesContainer"></div>
+      </section>
+      <section class="panel">
+        <h3>🃏 Juegos de tarjetas</h3>
+        <div id="tarjetasContainer"></div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         SECCIÓN 10: TEMAS (datos personales + gestor de temas)
+         ============================================================ -->
+    <section id="temas" class="section" role="tabpanel" aria-labelledby="temas-tab">
+      <section class="panel">
+        <h2>⚙️ Gestor de temas</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Activa, desactiva o crea nuevos temas de sanación. Los cambios se guardan automáticamente.</p>
+        <div id="temaList" style="margin: 8px 0;"></div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;" />
+        <h3>Crear nuevo tema</h3>
+        <div class="row">
+          <div>
+            <label>Nombre del tema</label>
+            <input type="text" id="nuevoTemaNombre" placeholder="Ej: Gestión del estrés" />
+          </div>
+          <div>
+            <label>Icono (emoji)</label>
+            <input type="text" id="nuevoTemaIcono" placeholder="🌿" maxlength="4" />
+          </div>
+        </div>
+        <label>Descripción</label>
+        <input type="text" id="nuevoTemaDesc" placeholder="Breve descripción del área de trabajo" />
+        <label>Fases (separadas por coma)</label>
+        <input type="text" id="nuevoTemaFases" placeholder="Ej: Reconocimiento, Regulación, Prevención, Resiliencia" />
+        <label>Categorías (separadas por coma)</label>
+        <input type="text" id="nuevoTemaCategorias" placeholder="Ej: Laboral, Familiar, Social, Salud" />
+        <div class="actions">
+          <button class="primary" id="nuevoTemaBtn">➕ Crear tema</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>💾 Copia de seguridad y restauración (datos personales)</h2>
+        <p style="color:var(--muted); font-size:.85rem;">Descarga todos tus datos personales (notas, diario, valores, etc.) en un archivo JSON o restaura una copia previa.</p>
+        <div class="actions">
+          <button class="primary" id="exportarDatosPersonales">📥 Exportar datos personales</button>
+          <div class="file-input-wrapper">
+            <button class="secondary">📤 Importar datos personales</button>
+            <input type="file" id="importarDatosPersonalesInput" accept=".json" />
+          </div>
+        </div>
+        <div id="importStatus" style="margin-top:6px; font-size:.8rem; color:var(--muted);"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Ser · Ecosistema de Sanación Interior — Todos los datos se guardan en tu navegador.</p>
+      <p style="font-size:.7rem; margin-top:2px;">Completamente gratuito · <a href="mailto:lopebla@gmail.com" style="color:var(--primary); text-decoration:none;">lopebla@gmail.com</a></p>
+      <p style="font-size:.65rem; margin-top:2px; color:#a0ada5;">Sin costo · Sin registro · Solo tu proceso</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ================================================================
+       SER · ECOSISTEMA DE SANACIÓN INTERIOR (v5.0 - Versión Final)
+       ================================================================ */
+
+    // ----- TEMAS PREDEFINIDOS -----
+    const TEMAS_PREDEFINIDOS = {
+      '5heridas': {
+        nombre: 'Sanación del Clima Interno',
+        icono: '🕊️',
+        desc: 'Trabaja los patrones internos: rechazo, abandono, humillación, traición e injusticia.',
+        fases: ['Estabilización', 'Exploración', 'Reparación', 'Integración'],
+        categorias: ['Rechazo', 'Abandono', 'Humillación', 'Traición', 'Injusticia', 'General']
+      },
+      'estres': {
+        nombre: 'Gestión del Estrés',
+        icono: '🌿',
+        desc: 'Regula tu sistema nervioso y reduce la activación excesiva.',
+        fases: ['Reconocimiento', 'Regulación', 'Prevención', 'Resiliencia'],
+        categorias: ['Laboral', 'Familiar', 'Social', 'Salud', 'Financiero', 'General']
+      },
+      'emociones': {
+        nombre: 'Inteligencia Emocional',
+        icono: '💧',
+        desc: 'Identifica, nombra y gestiona tus emociones con conciencia.',
+        fases: ['Etiquetado', 'Aceptación', 'Expresión', 'Transformación'],
+        categorias: ['Ira', 'Tristeza', 'Miedo', 'Alegría', 'Vergüenza', 'General']
+      },
+      'vinculos': {
+        nombre: 'Vínculos y Comunicación',
+        icono: '🤝',
+        desc: 'Construye relaciones seguras, escucha activa y límites amorosos.',
+        fases: ['Autoconocimiento', 'Escucha', 'Expresión', 'Reparación'],
+        categorias: ['Pareja', 'Familia', 'Amistad', 'Laboral', 'General']
+      },
+      'cuerpo': {
+        nombre: 'Relación con el Cuerpo',
+        icono: '🫀',
+        desc: 'Habita tu cuerpo con gratitud y sin juicios.',
+        fases: ['Reconexión', 'Aceptación', 'Cuidado', 'Celebración'],
+        categorias: ['Imagen', 'Movimiento', 'Alimentación', 'Descanso', 'General']
+      },
+      'sexualidad': {
+        nombre: 'Sexualidad Integrada',
+        icono: '🔥',
+        desc: 'Vive tu sexualidad desde la presencia, el placer y el respeto.',
+        fases: ['Información', 'Conexión', 'Expresión', 'Trascendencia'],
+        categorias: ['Deseo', 'Placer', 'Comunicación', 'Autocuidado', 'General']
+      },
+      'proposito': {
+        nombre: 'Propósito y Sentido',
+        icono: '🌟',
+        desc: 'Descubre qué te mueve y cómo contribuir al mundo.',
+        fases: ['Exploración', 'Clarificación', 'Acción', 'Revisión'],
+        categorias: ['Vocación', 'Relaciones', 'Creatividad', 'Servicio', 'General']
+      },
+      'perdon': {
+        nombre: 'Culpa y Perdón',
+        icono: '🕯️',
+        desc: 'Suelta cargas del pasado y libera tu corazón.',
+        fases: ['Reconocimiento', 'Comprensión', 'Decisión', 'Liberación'],
+        categorias: ['Hacia uno mismo', 'Hacia otros', 'Del pasado', 'General']
+      },
+      'resiliencia': {
+        nombre: 'Resiliencia y Afrontamiento',
+        icono: '🌱',
+        desc: 'Fortalécete ante la adversidad y aprende de ella.',
+        fases: ['Aceptación', 'Apoyo', 'Aprendizaje', 'Crecimiento'],
+        categorias: ['Pérdidas', 'Enfermedad', 'Cambios', 'General']
+      },
+      'mindfulness': {
+        nombre: 'Mindfulness y Presencia',
+        icono: '🧘',
+        desc: 'Cultiva la atención plena en la vida cotidiana.',
+        fases: ['Atención', 'Cuerpo', 'Emociones', 'Relaciones'],
+        categorias: ['Meditación', 'Comida', 'Paseo', 'Escucha', 'General']
+      },
+      'sombra': {
+        nombre: 'Integración de la Sombra',
+        icono: '🌑',
+        desc: 'Abraza las partes de ti que has rechazado o escondido.',
+        fases: ['Identificación', 'Aceptación', 'Diálogo', 'Integración'],
+        categorias: ['Juicios', 'Proyecciones', 'Rabia', 'Miedo', 'General']
+      },
+      'habitos': {
+        nombre: 'Hábitos y Rutinas',
+        icono: '⏳',
+        desc: 'Construye hábitos que nutran tu bienestar físico y emocional.',
+        fases: ['Diagnóstico', 'Diseño', 'Práctica', 'Mantenimiento'],
+        categorias: ['Sueño', 'Alimentación', 'Ejercicio', 'Digital', 'General']
+      },
+      'estados_del_ser': {
+        nombre: 'Estados del Ser',
+        icono: '🌀',
+        desc: 'Explora los 5 estados de conciencia: Supervivencia, Reactividad, Regulación, Conexión y Trascendencia.',
+        fases: ['Supervivencia', 'Reactividad', 'Regulación', 'Conexión', 'Trascendencia'],
+        categorias: ['Cuerpo y Sensación', 'Emoción y Sentir', 'Pensamiento y Creencia', 'Relación y Vínculo', 'Sentido y Trascendencia']
+      }
+    };
+
+    // ----- ESTADO GLOBAL -----
+    const STORAGE_NOTAS = 'ser_notas';
+    const STORAGE_DIARIO = 'ser_diario';
+    const STORAGE_TEMAS = 'ser_temas';
+    const STORAGE_CONFIG = 'ser_config';
+    const STORAGE_TERMOMETRO = 'ser_termometro';
+    const STORAGE_PREGUNTA = 'ser_pregunta';
+    const STORAGE_VALORES = 'ser_valores';
+    const STORAGE_THEME = 'ser_theme';
+    const STORAGE_LOGROS = 'ser_logros';
+    const STORAGE_META = 'ser_meta';
+    const STORAGE_ESTADO_ACTUAL = 'ser_estado_actual';
+    const STORAGE_TEST_RESULTADO = 'ser_test_resultado';
+    const STORAGE_ESTRUCTURA = 'ser_estructura';
+
+    let temas = {};
+    let notas = [];
+    let diario = [];
+    let config = { temaActivo: '5heridas' };
+    let editingId = null;
+    let termometroData = {};
+    let preguntaActual = "";
+    let valores = [];
+    let theme = 'light';
+    let logrosDesbloqueados = [];
+    let metaData = { objetivo: 0, progreso: 0 };
+    let estadoActual = null;
+    let testActual = '5heridas';
+    let testResultadoGuardado = null;
+
+    // Estructura del sistema
+    let estructura = {
+      temas: { ...TEMAS_PREDEFINIDOS },
+      tests: {},
+      meditaciones: {},
+      tarjetas: {},
+      estilos: {}
+    };
+
+    // ----- UTILIDADES -----
+    function storageAvailable() {
+      try { const x = '__test__'; localStorage.setItem(x, x); localStorage.removeItem(x); return true; } catch (e) { return false; }
+    }
+    function loadData(key, def) {
+      if (!storageAvailable()) return def;
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : def; } catch { return def; }
+    }
+    function saveData(key, data) {
+      if (!storageAvailable()) return;
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function loadAll() {
+      temas = { ...TEMAS_PREDEFINIDOS, ...loadData(STORAGE_TEMAS, {}) };
+      notas = loadData(STORAGE_NOTAS, []);
+      diario = loadData(STORAGE_DIARIO, []);
+      config = loadData(STORAGE_CONFIG, { temaActivo: '5heridas' });
+      termometroData = loadData(STORAGE_TERMOMETRO, {});
+      preguntaActual = loadData(STORAGE_PREGUNTA, "¿Qué necesito de ti esta semana para sentirme seguro?");
+      valores = loadData(STORAGE_VALORES, []);
+      theme = loadData(STORAGE_THEME, 'light');
+      logrosDesbloqueados = loadData(STORAGE_LOGROS, []);
+      metaData = loadData(STORAGE_META, { objetivo: 0, progreso: 0 });
+      estadoActual = loadData(STORAGE_ESTADO_ACTUAL, null);
+      testResultadoGuardado = loadData(STORAGE_TEST_RESULTADO, null);
+      // Cargar estructura
+      const savedEstructura = loadData(STORAGE_ESTRUCTURA, null);
+      if (savedEstructura) {
+        estructura = savedEstructura;
+        // Asegurar temas predefinidos
+        for (const key in TEMAS_PREDEFINIDOS) {
+          if (!estructura.temas[key]) estructura.temas[key] = TEMAS_PREDEFINIDOS[key];
+        }
+        // Inicializar tests si no existen
+        if (!estructura.tests || Object.keys(estructura.tests).length === 0) {
+          estructura.tests = obtenerTestsPorDefecto();
+        }
+        if (!estructura.meditaciones) estructura.meditaciones = {};
+        if (!estructura.tarjetas) estructura.tarjetas = {};
+        if (!estructura.estilos) estructura.estilos = {};
+      } else {
+        // Inicializar con valores por defecto
+        estructura.temas = { ...TEMAS_PREDEFINIDOS };
+        estructura.tests = obtenerTestsPorDefecto();
+        estructura.meditaciones = obtenerMeditacionesPorDefecto();
+        estructura.tarjetas = obtenerTarjetasPorDefecto();
+        estructura.estilos = {};
+        saveData(STORAGE_ESTRUCTURA, estructura);
+      }
+      // Sincronizar temas globales
+      temas = { ...estructura.temas };
+      if (!temas[config.temaActivo]) config.temaActivo = Object.keys(temas)[0] || '5heridas';
+    }
+    function saveAll() {
+      saveData(STORAGE_TEMAS, temas);
+      saveData(STORAGE_NOTAS, notas);
+      saveData(STORAGE_DIARIO, diario);
+      saveData(STORAGE_CONFIG, config);
+      saveData(STORAGE_TERMOMETRO, termometroData);
+      saveData(STORAGE_PREGUNTA, preguntaActual);
+      saveData(STORAGE_VALORES, valores);
+      saveData(STORAGE_THEME, theme);
+      saveData(STORAGE_LOGROS, logrosDesbloqueados);
+      saveData(STORAGE_META, metaData);
+      saveData(STORAGE_ESTADO_ACTUAL, estadoActual);
+      saveData(STORAGE_TEST_RESULTADO, testResultadoGuardado);
+      saveData(STORAGE_ESTRUCTURA, estructura);
+    }
+
+    function makeId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function escapeHTML(str) { return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'); }
+    function today() { return new Date().toISOString().slice(0, 10); }
+
+    function getTemaActivo() { return temas[config.temaActivo] || temas['5heridas']; }
+    function getNotasTema() { return notas.filter(n => n.tema === config.temaActivo); }
+
+    // ----- TOAST -----
+    function mostrarToast(mensaje, tipo = 'info', duracion = 3000) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${tipo}`;
+      toast.textContent = mensaje;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentNode) toast.remove(); }, duracion + 400);
+    }
+
+    // ----- TESTS POR DEFECTO -----
+    function obtenerTestsPorDefecto() {
+      return {
+        '5heridas': {
+          titulo: 'Test de las 5 Heridas',
+          icono: '🕊️',
+          descripcion: 'Identifica qué heridas de la infancia están más activas.',
+          instrucciones: 'Responde con sinceridad (1 = Nunca, 5 = Siempre).',
+          tipo: 'grupos',
+          grupos: {
+            rechazo: { nombre: 'Rechazo', color: '#e74c3c' },
+            abandono: { nombre: 'Abandono', color: '#f39c12' },
+            humillacion: { nombre: 'Humillación', color: '#2ecc71' },
+            traicion: { nombre: 'Traición', color: '#3498db' },
+            injusticia: { nombre: 'Injusticia', color: '#9b59b6' }
+          },
+          preguntas: [
+            { id: 'rechazo_0', grupo: 'rechazo', texto: 'Evito situaciones sociales por miedo a no encajar.' },
+            { id: 'rechazo_1', grupo: 'rechazo', texto: 'Siento que los demás no me valoran realmente.' },
+            { id: 'rechazo_2', grupo: 'rechazo', texto: 'Me cuesta pedir ayuda porque temo ser una carga.' },
+            { id: 'rechazo_3', grupo: 'rechazo', texto: 'A menudo me siento invisible o ignorado.' },
+            { id: 'abandono_0', grupo: 'abandono', texto: 'Me angustio cuando alguien importante se distancia.' },
+            { id: 'abandono_1', grupo: 'abandono', texto: 'Necesito confirmación constante de que soy querido.' },
+            { id: 'abandono_2', grupo: 'abandono', texto: 'El silencio o la falta de respuesta me generan ansiedad.' },
+            { id: 'abandono_3', grupo: 'abandono', texto: 'Siento que si no doy todo de mí, seré dejado atrás.' },
+            { id: 'humillacion_0', grupo: 'humillacion', texto: 'Me siento culpable cuando disfruto o descanso.' },
+            { id: 'humillacion_1', grupo: 'humillacion', texto: 'Cargo con responsabilidades que no me corresponden.' },
+            { id: 'humillacion_2', grupo: 'humillacion', texto: 'Me avergüenzo fácilmente por errores pequeños.' },
+            { id: 'humillacion_3', grupo: 'humillacion', texto: 'Tengo dificultad para recibir cumplidos o regalos.' },
+            { id: 'traicion_0', grupo: 'traicion', texto: 'Desconfío de las intenciones de los demás.' },
+            { id: 'traicion_1', grupo: 'traicion', texto: 'Necesito controlar las situaciones para sentirme seguro.' },
+            { id: 'traicion_2', grupo: 'traicion', texto: 'Me cuesta delegar porque creo que nadie lo hará bien.' },
+            { id: 'traicion_3', grupo: 'traicion', texto: 'Ante un conflicto, espero lo peor de la otra persona.' },
+            { id: 'injusticia_0', grupo: 'injusticia', texto: 'Soy muy duro conmigo mismo y con los demás.' },
+            { id: 'injusticia_1', grupo: 'injusticia', texto: 'Me exijo perfección en todo lo que hago.' },
+            { id: 'injusticia_2', grupo: 'injusticia', texto: 'Me resulta difícil mostrar vulnerabilidad o debilidad.' },
+            { id: 'injusticia_3', grupo: 'injusticia', texto: 'Siento que la vida es injusta conmigo.' }
+          ]
+        },
+        'clima': {
+          titulo: 'Test de Clima Emocional',
+          icono: '🌤️',
+          descripcion: 'Mide tu estado emocional actual.',
+          instrucciones: 'Responde con sinceridad (1 = Nunca, 5 = Siempre).',
+          tipo: 'grupos',
+          grupos: {
+            calma: { nombre: 'Calma', color: '#2ecc71' },
+            ansiedad: { nombre: 'Ansiedad', color: '#f39c12' },
+            tristeza: { nombre: 'Tristeza', color: '#3498db' },
+            ira: { nombre: 'Ira', color: '#e74c3c' },
+            alegria: { nombre: 'Alegría', color: '#f1c40f' }
+          },
+          preguntas: [
+            { id: 'calma_0', grupo: 'calma', texto: 'Me siento tranquilo y en paz.' },
+            { id: 'calma_1', grupo: 'calma', texto: 'Mi mente está serena y sin preocupaciones.' },
+            { id: 'ansiedad_0', grupo: 'ansiedad', texto: 'Siento nerviosismo o inquietud.' },
+            { id: 'ansiedad_1', grupo: 'ansiedad', texto: 'Mi mente está acelerada y me cuesta relajarme.' },
+            { id: 'tristeza_0', grupo: 'tristeza', texto: 'Me siento triste o desanimado.' },
+            { id: 'tristeza_1', grupo: 'tristeza', texto: 'Tengo ganas de llorar o siento un vacío interior.' },
+            { id: 'ira_0', grupo: 'ira', texto: 'Siento ira o irritación.' },
+            { id: 'ira_1', grupo: 'ira', texto: 'Me enfado con facilidad por cosas pequeñas.' },
+            { id: 'alegria_0', grupo: 'alegria', texto: 'Siento alegría y entusiasmo.' },
+            { id: 'alegria_1', grupo: 'alegria', texto: 'Disfruto de las pequeñas cosas de la vida.' }
+          ]
+        },
+        'autocompasion': {
+          titulo: 'Test de Autocompasión',
+          icono: '💛',
+          descripcion: 'Evalúa tu nivel de autocompasión.',
+          instrucciones: 'Responde con sinceridad (1 = Nunca, 5 = Siempre).',
+          tipo: 'puntuacion_unica',
+          preguntas: [
+            { id: 'ac_0', texto: 'Soy amable conmigo mismo cuando sufro.', inverso: false },
+            { id: 'ac_1', texto: 'Me critico duramente por mis errores.', inverso: true },
+            { id: 'ac_2', texto: 'Reconozco que el sufrimiento es parte de la vida.', inverso: false },
+            { id: 'ac_3', texto: 'Me siento aislado cuando fallo.', inverso: true },
+            { id: 'ac_4', texto: 'Trato de ser comprensivo conmigo mismo.', inverso: false },
+            { id: 'ac_5', texto: 'Cuando estoy pasando por un momento difícil, me doy el cariño que necesito.', inverso: false },
+            { id: 'ac_6', texto: 'Me juzgo duramente a mí mismo.', inverso: true },
+            { id: 'ac_7', texto: 'Cuando veo mis defectos, me siento inferior.', inverso: true },
+            { id: 'ac_8', texto: 'Acepto mis imperfecciones como parte de la condición humana.', inverso: false },
+            { id: 'ac_9', texto: 'Tengo dificultades para perdonarme a mí mismo.', inverso: true }
+          ]
+        }
+      };
+    }
+
+    function obtenerMeditacionesPorDefecto() {
+      return {
+        'respiracion_consciente': {
+          titulo: 'Respiración Consciente',
+          descripcion: 'Una meditación para conectar con tu respiración y anclarte en el presente.',
+          duracion: 3
+        }
+      };
+    }
+
+    function obtenerTarjetasPorDefecto() {
+      return {
+        'heridas': {
+          titulo: 'Heridas y Sanación',
+          descripcion: 'Asocia cada herida con su manifestación y práctica reparadora.',
+          pares: [
+            { pregunta: '¿Qué herida se manifiesta como autoanulación?', respuesta: 'Rechazo' },
+            { pregunta: '¿Qué práctica ayuda con la herida de abandono?', respuesta: 'Autoabrazo' },
+            { pregunta: '¿Qué herida se relaciona con la culpa crónica?', respuesta: 'Humillación' },
+            { pregunta: '¿Qué práctica ayuda con la herida de traición?', respuesta: 'Delegar y confiar' }
+          ]
+        }
+      };
+    }
+
+    // ----- FRASES ANCLA -----
+    const FRASES_ANCLA = {
+      'Estabilización': [
+        "La respiración es el puente entre el cuerpo y la mente.",
+        "Hoy, antes de reaccionar, respira tres veces y pregunta: ¿qué necesita mi cuerpo ahora?",
+        "La calma no es ausencia de tormenta, es presencia en medio de ella.",
+        "Tu sistema nervioso no está roto, solo aprendió a protegerte.",
+        "El presente es el único lugar donde puedes sanar. Vuelve a él con tu respiración.",
+        "Tus pies en el suelo, tu pecho se abre. Estás a salvo en este momento.",
+        "No necesitas resolverlo todo hoy. Solo necesitas estar aquí.",
+        "La seguridad no se encuentra, se construye con cada respiración consciente.",
+        "Tu cuerpo es tu hogar. Hoy, habítalo con ternura.",
+        "Cada exhalación es una oportunidad para soltar la tensión que no te pertenece.",
+        "La paz comienza cuando dejas de pelear con lo que sientes y empiezas a acompañarlo.",
+        "Tómate un minuto para sentir el latido de tu corazón. Está vivo, está presente.",
+        "No hay prisa. La sanación ocurre en el tiempo que tú necesitas.",
+        "El silencio no es vacío, es el espacio donde tu cuerpo puede descansar.",
+        "Hoy, permítete no hacer nada. Solo respirar ya es suficiente."
+      ],
+      'Exploración': [
+        "Observa sin juzgar. La comprensión es el primer paso de la libertad.",
+        "Cada emoción tiene un mensaje. ¿Qué te está diciendo la tuya?",
+        "No necesitas entenderlo todo hoy. Solo necesitas estar dispuesto.",
+        "Tu herida no es tu identidad, es una parte de tu historia.",
+        "¿Qué patrones se repiten en tu vida? La conciencia es el principio del cambio.",
+        "La curiosidad abre puertas que el juicio mantiene cerradas.",
+        "Hoy, pregúntate: ¿qué creencia antigua estoy dispuesto a revisar?",
+        "No hay emociones buenas o malas, solo señales que te guían hacia ti mismo.",
+        "Explorar tu interior es un acto de valentía, no de debilidad.",
+        "Cada recuerdo que duele es un maestro que espera ser escuchado.",
+        "Lo que rechazas de ti mismo sigue llamando a tu puerta. ¿Estás listo para abrir?",
+        "No busques respuestas fuera; las preguntas más importantes están dentro de ti.",
+        "La sombra no es enemiga, es la parte de ti que más necesita tu luz.",
+        "Cada vez que observas sin reaccionar, estás expandiendo tu libertad interior.",
+        "El autoconocimiento no es un destino, es un viaje que se hace paso a paso."
+      ],
+      'Reparación': [
+        "La reparación no es borrar el pasado, es escribir un nuevo final.",
+        "Hoy elige una respuesta diferente, aunque sea pequeña.",
+        "El cambio no ocurre en un instante, ocurre en cada elección.",
+        "Ser vulnerable no es debilidad, es la puerta de entrada a la conexión.",
+        "La autocompasión es el combustible del cambio sostenible.",
+        "Cada vez que actúas desde tu adulto consciente, estás sanando a tu niño interior.",
+        "No se trata de hacerlo perfecto, se trata de hacerlo presente.",
+        "Hoy, permítete sentir sin culpa y expresar sin miedo.",
+        "La reparación comienza cuando dejas de huir de ti mismo y te sientas a escuchar.",
+        "Cada paso hacia la vulnerabilidad es un paso hacia la libertad.",
+        "No necesitas ser quien creías que debías ser. Puedes elegir ser quien eres ahora.",
+        "La fuerza no está en no caer, sino en levantarte con más conciencia.",
+        "Hoy, date permiso para soltar lo que ya no te sirve.",
+        "Cada vez que te perdonas, liberas una parte de tu pasado.",
+        "La reparación es un acto de amor que empieza y termina en ti."
+      ],
+      'Integración': [
+        "La constancia no es perfección, es volver una y otra vez.",
+        "Tu proceso es único. No lo compares con el de nadie.",
+        "Hoy celebra lo que has hecho, no lo que te falta.",
+        "La integración es el arte de sostener el cambio en la vida real.",
+        "Cada día es una nueva oportunidad para practicar lo que has aprendido.",
+        "La recaída no es fracaso, es parte del camino. Vuelve con compasión.",
+        "La sanación no es un destino, es un regreso a ti mismo.",
+        "Confía en tu proceso. Todo lo que has vivido te ha traído hasta aquí.",
+        "Hoy, agradece a tu cuerpo, a tu mente y a tu espíritu por estar juntos en este viaje.",
+        "La integración es vivir desde la coherencia entre lo que sabes y lo que haces.",
+        "Cada paso que das, por pequeño que sea, te acerca a quien realmente eres.",
+        "No se trata de llegar, se trata de ser fiel a tu camino.",
+        "Hoy, celebra tus avances, por mínimos que parezcan.",
+        "La vida no es un problema a resolver, es un misterio a vivir con presencia.",
+        "Eres el resultado de todo tu camino, y también el inicio de todo lo que vendrá."
+      ],
+      'Supervivencia': [
+        "Respira. Tu cuerpo está intentando protegerte. Agradécele y busca un lugar seguro.",
+        "No estás en peligro real. Tu sistema nervioso está activado, pero puedes volver a casa.",
+        "Hoy, solo necesitas estar presente. La respiración es tu ancla.",
+        "Tu cuerpo te habla. Escúchalo sin juicio. Está haciendo lo que puede.",
+        "La activación no es tu enemiga, es una señal de que necesitas descanso."
+      ],
+      'Reactividad': [
+        "Antes de reaccionar, respira tres veces. Pregunta: ¿qué necesita mi niño interior ahora?",
+        "La reacción es un hábito; la respuesta es una elección. Elige hoy.",
+        "Observa tus pensamientos sin creértelos. Son nubes que pasan.",
+        "No todo lo que piensas es verdad. Cuestiona tus interpretaciones.",
+        "Tómate un momento antes de responder. La pausa es tu aliada."
+      ],
+      'Regulación': [
+        "La calma está disponible en cualquier momento. Solo necesitas recordar volver a tu respiración.",
+        "Tu cuerpo sabe cómo regularse. Confía en su sabiduría.",
+        "Hoy, permítete sentir sin juzgar. La emoción es energía en movimiento.",
+        "La regulación no es control, es presencia amable con lo que surge.",
+        "Puedes soltar la tensión con cada exhalación. Practica ahora."
+      ],
+      'Conexión': [
+        "La conexión comienza contigo. Si te abrazas a ti mismo, puedes abrazar al mundo.",
+        "El otro no es tu enemigo, es tu espejo. ¿Qué te está mostrando hoy?",
+        "La gratitud abre la puerta a la conexión. Busca tres cosas por las que agradecer.",
+        "La empatía es un músculo que se fortalece con la práctica.",
+        "Hoy, elige ver al otro con curiosidad, no con juicio."
+      ],
+      'Trascendencia': [
+        "Eres más que tu historia. Eres la luz que la contempla.",
+        "Hoy, pregúntate: ¿desde qué lugar quiero vivir? ¿Desde el miedo o desde el amor?",
+        "La vida no es un problema a resolver, es un misterio a vivir con asombro.",
+        "Conecta con lo que es más grande que tú. La naturaleza, el arte, el silencio.",
+        "La trascendencia no es huir de la realidad, es abrazarla con conciencia."
+      ]
+    };
+
+    function obtenerAncla(fase) {
+      const tema = getTemaActivo();
+      if (tema.nombre === 'Estados del Ser') {
+        const lista = FRASES_ANCLA[fase] || FRASES_ANCLA['Supervivencia'];
+        const idx = Math.floor(Math.random() * lista.length);
+        return lista[idx];
+      }
+      const lista = FRASES_ANCLA[fase] || FRASES_ANCLA['Estabilización'];
+      const idx = Math.floor(Math.random() * lista.length);
+      return lista[idx];
+    }
+
+    // ----- PREGUNTAS DIARIO -----
+    const PREGUNTAS_DIARIO = {
+      'Estabilización': [
+        "¿Qué sensación corporal predomina hoy en ti?",
+        "¿Qué necesita tu cuerpo en este momento?",
+        "¿Puedes encontrar un lugar seguro dentro de ti? Describe cómo se siente."
+      ],
+      'Exploración': [
+        "¿Qué emoción te ha visitado con más frecuencia hoy?",
+        "¿Qué patrones de comportamiento estás observando en ti?",
+        "¿Qué creencia antigua está influyendo en tu forma de sentir?"
+      ],
+      'Reparación': [
+        "¿Qué respuesta nueva has probado hoy? ¿Cómo te ha ido?",
+        "¿Qué necesitas perdonarte a ti mismo/a?",
+        "¿Qué límite has puesto hoy para cuidar de ti?"
+      ],
+      'Integración': [
+        "¿Qué has aprendido de ti mismo/a en las últimas semanas?",
+        "¿Cómo estás integrando los cambios en tu vida diaria?",
+        "¿Qué aspectos de tu proceso te generan mayor satisfacción?"
+      ],
+      'Supervivencia': [
+        "¿Qué está necesitando tu cuerpo ahora? Escúchalo sin juicio.",
+        "¿Qué puedes hacer para sentirte más seguro/a en este momento?",
+        "¿Qué emociones están presentes en tu cuerpo? Nómbralas sin intentar cambiarlas."
+      ],
+      'Reactividad': [
+        "¿Qué historia te estás contando sobre lo que está pasando?",
+        "¿Puedes distinguir entre los hechos y tu interpretación de ellos?",
+        "¿Qué necesita tu niño interior en este momento?"
+      ],
+      'Regulación': [
+        "¿Qué necesitas para sentirte más en calma?",
+        "¿Puedes sentir tu respiración entrando y saliendo sin forzarla?",
+        "¿Qué parte de tu cuerpo necesita atención y cuidado?"
+      ],
+      'Conexión': [
+        "¿Desde dónde puedes conectar con el otro? (desde el miedo o desde la apertura)",
+        "¿Qué gesto de gratitud puedes ofrecer hoy a alguien o a ti mismo?",
+        "¿Qué necesitas para sentirte parte de algo más grande?"
+      ],
+      'Trascendencia': [
+        "¿Quién eres más allá de tu historia y tus roles?",
+        "¿Qué te conecta con lo sagrado en tu día a día?",
+        "¿Desde qué lugar quieres vivir hoy: desde el miedo o desde el amor?"
+      ]
+    };
+
+    // ----- PREGUNTAS PAREJA -----
+    const PREGUNTAS_PAREJA = [
+      "¿Qué necesito de ti esta semana para sentirme seguro?",
+      "¿En qué momento de esta semana me sentí más conectado contigo?",
+      "¿Hay algo que no te he dicho y que necesito compartir?",
+      "¿Qué gesto tuyo me hizo sentir querido/a esta semana?",
+      "¿Qué podemos hacer juntos para cuidar nuestro vínculo?",
+      "¿Hay algo que estoy evitando decirte y que me gustaría soltar?",
+      "¿Qué necesito de mí mismo/a para estar mejor en nuestra relación?",
+      "¿Qué recuerdo hermoso de nuestra historia quiero celebrar hoy?"
+    ];
+
+    // ================================================================
+    // FUNCIONES DE RENDERIZADO
+    // ================================================================
+
+    function renderTemaSelector() {
+      const select = document.getElementById('temaSelect');
+      const keys = Object.keys(temas);
+      if (!keys.length) {
+        select.innerHTML = '<option value="">— Sin temas —</option>';
+        return;
+      }
+      select.innerHTML = keys.map(k =>
+        `<option value="${escapeHTML(k)}" ${k === config.temaActivo ? 'selected' : ''}>${escapeHTML(temas[k].icono || '🌱')} ${escapeHTML(temas[k].nombre || '')}</option>`
+      ).join('');
+      const t = getTemaActivo();
+      document.getElementById('temaDesc').textContent = t.desc || 'Selecciona un área para comenzar tu proceso';
+      document.getElementById('temaBadge').textContent = t.icono ? `${t.icono} Activo` : 'Activo';
+
+      const selectorContainer = document.getElementById('selectorEstadoContainer');
+      if (t.nombre === 'Estados del Ser') {
+        selectorContainer.style.display = 'block';
+        if (estadoActual) {
+          document.querySelectorAll('.estado-btn').forEach(btn => {
+            btn.classList.toggle('active-estado', btn.dataset.estado === estadoActual);
+          });
+          mostrarPracticaRecomendada(estadoActual);
+        }
+      } else {
+        selectorContainer.style.display = 'none';
+      }
+    }
+
+    function renderFormulario() {
+      const t = getTemaActivo();
+      const faseSelect = document.getElementById('fase');
+      const catSelect = document.getElementById('categoria');
+      faseSelect.innerHTML = (t.fases || ['Fase 1', 'Fase 2', 'Fase 3', 'Fase 4']).map(f =>
+        `<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`
+      ).join('');
+      catSelect.innerHTML = (t.categorias || ['General']).map(c =>
+        `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+      ).join('');
+      document.getElementById('cuadernilloTema').textContent = t.nombre || 'Sin tema';
+      document.getElementById('progresoTema').textContent = t.nombre || 'Sin tema';
+      actualizarPreguntaDiario();
+    }
+
+    // ----- RENDER NOTAS -----
+    function renderNotas() {
+      const list = document.getElementById('notesList');
+      const filtradas = getNotasTema().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+      if (!filtradas.length) {
+        list.innerHTML = '<div class="empty">Aún no hay notas para este tema. Crea tu primera entrada.</div>';
+        actualizarDashboards();
+        actualizarProgreso();
+        poblarSelectWhatsApp();
+        return;
+      }
+      list.innerHTML = filtradas.map(n => `
+        <article class="note" data-id="${n.id}">
+          <div class="note-head">
+            <div><strong>${escapeHTML(n.fecha)}</strong> <span class="meta">${escapeHTML(n.fase)} · ${escapeHTML(n.categoria)}</span></div>
+            <div class="meta">ID: ${escapeHTML(n.id)}</div>
+          </div>
+          <p><strong>Estado:</strong> ${escapeHTML(n.estado)}</p>
+          <p><strong>Detonante:</strong> ${escapeHTML(n.detonante)}</p>
+          <p><strong>Cuerpo:</strong> ${escapeHTML(n.cuerpo)}</p>
+          <p><strong>Respuesta adulta:</strong> ${escapeHTML(n.respuesta)}</p>
+          <p><strong>Aprendizaje:</strong> ${escapeHTML(n.aprendizaje)}</p>
+          ${n.pareja ? `<p><strong>Nota pareja:</strong> ${escapeHTML(n.pareja)}</p>` : ''}
+          <div class="tags">
+            <span class="tag">${escapeHTML(n.fase)}</span>
+            <span class="tag">${escapeHTML(n.categoria)}</span>
+          </div>
+          <div class="actions" style="margin-top:4px;">
+            <button class="secondary" onclick="editarNota('${n.id}')">Editar</button>
+            <button class="danger" onclick="eliminarNota('${n.id}')">Eliminar</button>
+          </div>
+        </article>
+      `).join('');
+      actualizarDashboards();
+      actualizarProgreso();
+      poblarSelectWhatsApp();
+      actualizarMeta();
+    }
+
+    // ----- RENDER DIARIO -----
+    function renderDiario() {
+      const list = document.getElementById('diarioList');
+      if (!diario.length) {
+        list.innerHTML = '<div class="empty">Aún no hay reflexiones. Escribe tu primera entrada.</div>';
+        return;
+      }
+      list.innerHTML = diario.slice().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '')).map(d => `
+        <article class="diario-entry" style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:10px; margin-bottom:6px;">
+          <div class="fecha" style="font-size:.75rem; color:var(--muted);">${escapeHTML(d.fecha)}</div>
+          ${d.pregunta ? `<div style="font-weight:600; color:var(--secondary); font-size:.85rem;">${escapeHTML(d.pregunta)}</div>` : ''}
+          ${d.respuesta ? `<div style="margin-bottom:3px;">${escapeHTML(d.respuesta)}</div>` : ''}
+          ${d.texto ? `<div class="texto" style="margin-top:3px; white-space:pre-wrap; font-family:var(--font-serif);">${escapeHTML(d.texto)}</div>` : ''}
+          ${d.gratitud ? `<div class="gratitud" style="margin-top:3px; color:var(--secondary); font-style:italic; font-family:var(--font-serif);">🙏 ${escapeHTML(d.gratitud)}</div>` : ''}
+          <div class="actions" style="margin-top:3px;">
+            <button class="danger" onclick="eliminarDiario('${d.id}')">Eliminar</button>
+          </div>
+        </article>
+      `).join('');
+    }
+    window.eliminarDiario = function(id) {
+      if (!confirm('¿Eliminar esta reflexión?')) return;
+      diario = diario.filter(d => d.id !== id);
+      saveAll();
+      renderDiario();
+      mostrarToast('Reflexión eliminada.', 'info');
+    };
+
+    // ----- RENDER CALENDARIO -----
+    function renderCalendario() {
+      const container = document.getElementById('calendarioContainer');
+      const hoy = new Date();
+      const dias = 30;
+      const notasTema = getNotasTema();
+      const fechasNotas = new Set(notasTema.map(n => n.fecha).filter(Boolean));
+
+      let html = '';
+      for (let i = dias - 1; i >= 0; i--) {
+        const d = new Date(hoy);
+        d.setDate(d.getDate() - i);
+        const fechaStr = d.toISOString().slice(0, 10);
+        const esHoy = fechaStr === today();
+        const tieneNota = fechasNotas.has(fechaStr);
+        const diaNum = d.getDate();
+        const clase = `dia${tieneNota ? ' con-nota' : ''}${esHoy ? ' hoy' : ''}`;
+        html += `<div class="${clase}" title="${fechaStr}${tieneNota ? ' · nota registrada' : ''}">${diaNum}</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    // ----- RENDER VALORES -----
+    function renderValores() {
+      const container = document.getElementById('valoresContainer');
+      if (!valores.length) {
+        container.innerHTML = '<span style="color:var(--muted); font-size:.8rem;">Aún no has definido valores. Añade los que guíen tu proceso.</span>';
+        return;
+      }
+      container.innerHTML = valores.map(v => `
+        <span class="valor-chip">
+          ${escapeHTML(v)}
+          <span class="eliminar" data-valor="${escapeHTML(v)}">✕</span>
+        </span>
+      `).join('');
+      container.querySelectorAll('.eliminar').forEach(el => {
+        el.addEventListener('click', function() {
+          const val = this.dataset.valor;
+          valores = valores.filter(v => v !== val);
+          saveAll();
+          renderValores();
+          mostrarToast(`Valor "${val}" eliminado.`, 'info');
+        });
+      });
+    }
+
+    // ----- RENDER TEMAS CONFIG -----
+    function renderTemasConfig() {
+      const list = document.getElementById('temaList');
+      const keys = Object.keys(temas);
+      if (!keys.length) {
+        list.innerHTML = '<div class="empty">No hay temas disponibles.</div>';
+        return;
+      }
+      list.innerHTML = keys.map(k => {
+        const t = temas[k];
+        const esPredefinido = !!TEMAS_PREDEFINIDOS[k];
+        return `
+          <div class="tema-config-item" style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:4px;">
+            <div class="info" style="flex:1;">
+              <strong style="font-size:.9rem;">${escapeHTML(t.icono || '🌱')} ${escapeHTML(t.nombre || '')}</strong>
+              <div class="desc" style="font-size:.75rem; color:var(--muted);">${escapeHTML(t.desc || '')} · ${(t.fases || []).length} fases · ${(t.categorias || []).length} categorías</div>
+            </div>
+            <div class="acciones" style="display:flex; gap:3px;">
+              ${!esPredefinido ? `<button class="danger" onclick="eliminarTema('${k}')" style="padding:2px 8px; font-size:.65rem;">Eliminar</button>` : `<span class="tag" style="background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-size:.65rem; color:var(--muted);">Predefinido</span>`}
+              ${k === config.temaActivo ? `<span class="tag" style="background:var(--primary);color:#fff; border-radius:999px; padding:1px 8px; font-size:.65rem;">Activo</span>` : `<button class="secondary" onclick="activarTema('${k}')" style="padding:2px 8px; font-size:.65rem;">Activar</button>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    window.activarTema = function(k) {
+      if (temas[k]) {
+        config.temaActivo = k;
+        saveAll();
+        cargarInterfaz();
+        mostrarToast(`Tema "${temas[k].nombre}" activado.`, 'success');
+      }
+    };
+    window.eliminarTema = function(k) {
+      if (TEMAS_PREDEFINIDOS[k]) { mostrarToast('No se puede eliminar un tema predefinido.', 'error'); return; }
+      if (!confirm(`¿Eliminar el tema "${temas[k]?.nombre}" y todas sus notas?`)) return;
+      notas = notas.filter(n => n.tema !== k);
+      delete temas[k];
+      if (config.temaActivo === k) {
+        config.temaActivo = Object.keys(temas)[0] || '5heridas';
+      }
+      saveAll();
+      cargarInterfaz();
+      mostrarToast('Tema eliminado.', 'info');
+    };
+
+    // ----- SELECTOR DE ESTADO -----
+    function mostrarPracticaRecomendada(estado) {
+      const container = document.getElementById('practicaRecomendada');
+      const desc = document.getElementById('practicaDesc');
+      const practicas = {
+        'Supervivencia': 'Respiración de anclaje: inhala por 4, sostén 4, exhala por 6. Repite 5 veces. Siente tus pies en el suelo.',
+        'Reactividad': 'Pausa consciente: antes de responder, respira tres veces y pregunta: "¿Qué necesita mi niño interior ahora?"',
+        'Regulación': 'Escaneo corporal: recorre tu cuerpo de pies a cabeza, relajando cada zona con la exhalación.',
+        'Conexión': 'Práctica de gratitud: escribe 3 cosas por las que estás agradecido hoy. Comparte una con alguien.',
+        'Trascendencia': 'Meditación de la montaña: siéntate en silencio, visualiza una montaña estable y observa las nubes pasar sin aferrarte.'
+      };
+      if (estado && practicas[estado]) {
+        container.style.display = 'block';
+        desc.textContent = practicas[estado];
+      } else {
+        container.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('.estado-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const estado = this.dataset.estado;
+        document.querySelectorAll('.estado-btn').forEach(b => b.classList.remove('active-estado'));
+        this.classList.add('active-estado');
+        estadoActual = estado;
+        saveData(STORAGE_ESTADO_ACTUAL, estadoActual);
+        mostrarPracticaRecomendada(estado);
+        mostrarToast(`Estado actual: ${estado}`, 'info');
+      });
+    });
+
+    // ================================================================
+    // DASHBOARD Y PROGRESO
+    // ================================================================
+
+    function actualizarDashboards() {
+      const filtradas = getNotasTema();
+      const total = filtradas.length;
+      const last = filtradas.length ? filtradas[0] : null;
+
+      const fases = getTemaActivo().fases || [];
+      const faseWeights = fases.reduce((acc, f, i) => { acc[f] = (i + 1) / fases.length * 100; return acc; }, {});
+      const global = total ? Math.round(filtradas.reduce((acc, n) => acc + (faseWeights[n.fase] || 0), 0) / total) : 0;
+
+      const dias = new Set(filtradas.map(n => n.fecha).filter(Boolean)).size;
+      const cats = {};
+      filtradas.forEach(n => { cats[n.categoria] = (cats[n.categoria] || 0) + 1; });
+      const dom = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById('dashGlobal').textContent = global + '%';
+      document.getElementById('dashNotas').textContent = total;
+      document.getElementById('dashRacha').textContent = dias;
+      document.getElementById('dashDominante').textContent = dom ? dom[0] : '—';
+      document.getElementById('dashUltima').textContent = last ? `${last.fecha} · ${last.estado}` : '—';
+      document.getElementById('dashFase').textContent = last ? last.fase : (fases[0] || '—');
+
+      document.getElementById('heroFase').textContent = last ? last.fase : (fases[0] || '—');
+      document.getElementById('heroNotas').textContent = total;
+      document.getElementById('heroRacha').textContent = dias;
+
+      document.getElementById('progGlobal').textContent = global + '%';
+      document.getElementById('progNotas').textContent = total;
+      document.getElementById('progRacha').textContent = dias;
+      document.getElementById('progDominante').textContent = dom ? dom[0] : '—';
+
+      const faseActual = last ? last.fase : (fases[0] || 'Estabilización');
+      const ancla = obtenerAncla(faseActual);
+      document.getElementById('anclaFrase').textContent = `"${ancla}"`;
+      document.getElementById('anclaFuente').textContent = `— Ancla de hoy · ${faseActual}`;
+
+      const mostrarRecordatorio = total === 0 || (() => {
+        const fechas = new Set(filtradas.map(n => n.fecha).filter(Boolean));
+        for (let i = 0; i < 3; i++) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const f = d.toISOString().slice(0, 10);
+          if (fechas.has(f)) return false;
+        }
+        return true;
+      })();
+      document.getElementById('recordatorioContainer').style.display = mostrarRecordatorio ? 'block' : 'none';
+
+      const ultimoValor = termometroData[today()];
+      if (ultimoValor) {
+        document.getElementById('ultimoTermometro').textContent = `Último registro: ${ultimoValor}/10`;
+      } else {
+        document.getElementById('ultimoTermometro').textContent = 'Aún no has registrado tu estado hoy.';
+      }
+      document.getElementById('termometro').value = ultimoValor || 5;
+      document.getElementById('termometroValor').textContent = ultimoValor || 5;
+
+      document.getElementById('preguntaTexto').textContent = `"${preguntaActual}"`;
+    }
+
+    function actualizarProgreso() {
+      const filtradas = getNotasTema();
+      const total = filtradas.length;
+      const fases = getTemaActivo().fases || [];
+      const faseWeights = fases.reduce((acc, f, i) => { acc[f] = (i + 1) / fases.length * 100; return acc; }, {});
+      const global = total ? Math.round(filtradas.reduce((acc, n) => acc + (faseWeights[n.fase] || 0), 0) / total) : 0;
+      document.getElementById('progGlobal').textContent = global + '%';
+      document.getElementById('progNotas').textContent = total;
+
+      const dias = new Set(filtradas.map(n => n.fecha).filter(Boolean)).size;
+      document.getElementById('progRacha').textContent = dias;
+
+      const cats = {};
+      filtradas.forEach(n => { cats[n.categoria] = (cats[n.categoria] || 0) + 1; });
+      const dom = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('progDominante').textContent = dom ? dom[0] : '—';
+
+      const phaseCount = {};
+      fases.forEach(f => phaseCount[f] = 0);
+      filtradas.forEach(n => { if (phaseCount[n.fase] !== undefined) phaseCount[n.fase]++; });
+      const phaseTotal = total || 1;
+      const container = document.getElementById('phaseProgress');
+      container.innerHTML = fases.map(f => {
+        const val = Math.round((phaseCount[f] / phaseTotal) * 100);
+        return `
+          <div class="progress-item">
+            <div class="progress-head"><span>${f}</span><strong>${val}%</strong></div>
+            <div class="bar"><div class="fill" style="width:${val}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const catContainer = document.getElementById('categoryFrequency');
+      const catsList = getTemaActivo().categorias || ['General'];
+      catContainer.innerHTML = catsList.map(c => {
+        const val = Math.round((cats[c] || 0) / total * 100) || 0;
+        return `
+          <div class="wound-card" style="border:1px solid var(--line); background:var(--white); border-radius:14px; padding:8px 10px; box-shadow:var(--shadow); margin-bottom:4px;">
+            <div class="wound-top" style="display:flex; justify-content:space-between; gap:4px; flex-wrap:wrap; margin-bottom:2px;"><strong style="font-size:.85rem;">${c}</strong><span class="badge" style="background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:1px 8px; font-size:.65rem; color:var(--muted);">${cats[c] || 0} notas</span></div>
+            <div class="bar"><div class="fill" style="width:${val}%;"></div></div>
+            <p style="margin:2px 0 0;color:var(--muted);font-size:.75rem;">Participación: ${val}%</p>
+          </div>
+        `;
+      }).join('');
+
+      const timeline = document.getElementById('timeline');
+      if (!total) {
+        timeline.innerHTML = '<div class="empty">Aún no hay entradas para este tema.</div>';
+      } else {
+        timeline.innerHTML = filtradas.slice(0, 8).map(n => `
+          <article class="note" style="background:var(--white); border:1px solid var(--line); border-radius:14px; padding:10px; box-shadow:var(--shadow);">
+            <div class="note-head"><strong>${n.fecha || ''}</strong><span class="meta">${n.fase || ''} · ${n.categoria || ''}</span></div>
+            <p><strong>Estado:</strong> ${escapeHTML(n.estado)}</p>
+            <p><strong>Detonante:</strong> ${escapeHTML(n.detonante)}</p>
+            <p><strong>Aprendizaje:</strong> ${escapeHTML(n.aprendizaje)}</p>
+          </article>
+        `).join('');
+      }
+
+      renderCalendario();
+      renderStatsSemanales();
+      actualizarMeta();
+    }
+
+    // ----- ESTADÍSTICAS SEMANALES -----
+    function renderStatsSemanales() {
+      const container = document.getElementById('statsSemanalContainer');
+      if (!container) return;
+      const hoy = new Date();
+      const diasSemana = 7;
+      const datos = [];
+      for (let i = diasSemana - 1; i >= 0; i--) {
+        const d = new Date(hoy);
+        d.setDate(d.getDate() - i);
+        const fechaStr = d.toISOString().slice(0, 10);
+        const count = notas.filter(n => n.date === fechaStr).length;
+        const dia = d.toLocaleDateString('es-ES', { weekday: 'short' });
+        datos.push({ dia, count, fechaStr });
+      }
+      const maxCount = Math.max(...datos.map(d => d.count), 1);
+      container.innerHTML = datos.map(d => `
+        <div class="bar-wrapper">
+          <div class="value">${d.count}</div>
+          <div class="bar" style="height: ${(d.count / maxCount) * 30 + 3}px; background: var(--accent);"></div>
+          <div class="label">${d.dia}</div>
+        </div>
+      `).join('');
+    }
+
+    // ----- METAS -----
+    function actualizarMeta() {
+      const container = document.getElementById('metaContainer');
+      if (!container) return;
+      const totalNotasSemana = calcularNotasSemana();
+      const objetivo = metaData.objetivo || 0;
+      const progreso = Math.min(totalNotasSemana, objetivo);
+      const porcentaje = objetivo > 0 ? Math.round((progreso / objetivo) * 100) : 0;
+      metaData.progreso = progreso;
+      saveAll();
+
+      if (objetivo === 0) {
+        container.innerHTML = `<div class="empty">No has establecido una meta esta semana.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="meta-item">
+          <div class="info">
+            <strong>Meta semanal: ${objetivo} notas</strong>
+            <div class="progreso-meta">${progreso} / ${objetivo} (${porcentaje}%)</div>
+          </div>
+          <div class="acciones-meta">
+            <button class="secondary" id="resetMetaBtn" style="padding:2px 8px; font-size:.65rem;">Reiniciar</button>
+          </div>
+        </div>
+        <div class="progress-bar" style="margin-top:2px;">
+          <div class="progress-fill" style="width: ${porcentaje}%;"></div>
+        </div>
+        ${porcentaje >= 100 ? `<p style="color:var(--secondary); font-weight:600; font-size:.85rem; margin-top:3px;">🎉 ¡Meta cumplida! Sigue así.</p>` : ''}
+      `;
+      document.getElementById('resetMetaBtn')?.addEventListener('click', function() {
+        metaData.objetivo = 0;
+        metaData.progreso = 0;
+        saveAll();
+        actualizarMeta();
+        mostrarToast('Meta reiniciada.', 'info');
+      });
+    }
+
+    function calcularNotasSemana() {
+      const hoy = new Date();
+      const inicioSemana = new Date(hoy);
+      inicioSemana.setDate(hoy.getDate() - 6);
+      const inicioStr = inicioSemana.toISOString().slice(0, 10);
+      return notas.filter(n => n.date >= inicioStr).length;
+    }
+
+    document.getElementById('setMetaBtn').addEventListener('click', function() {
+      const input = document.getElementById('metaInput');
+      const valor = parseInt(input.value);
+      if (isNaN(valor) || valor < 1) { mostrarToast('Introduce un número válido.', 'error'); return; }
+      metaData.objetivo = valor;
+      metaData.progreso = 0;
+      saveAll();
+      actualizarMeta();
+      mostrarToast(`Meta establecida: ${valor} notas esta semana.`, 'success');
+      input.value = '';
+    });
+
+    // ================================================================
+    // PRÁCTICAS GUIADAS
+    // ================================================================
+
+    document.querySelectorAll('.btn-practica').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const practica = this.dataset.practica;
+        const timerId = `timer-${practica}`;
+        const timerEl = document.getElementById(timerId);
+        if (!timerEl) return;
+        let duracion = 0;
+        if (practica === 'respiracion' || practica === 'gratitud') duracion = 120;
+        else if (practica === 'escaneo' || practica === 'visualizacion') duracion = 180;
+        else duracion = 60;
+
+        timerEl.textContent = `${duracion}s`;
+        this.disabled = true;
+        let tiempoRestante = duracion;
+        const intervalo = setInterval(() => {
+          tiempoRestante--;
+          timerEl.textContent = `${tiempoRestante}s`;
+          if (tiempoRestante <= 0) {
+            clearInterval(intervalo);
+            timerEl.textContent = '✅ Completado';
+            this.disabled = false;
+            mostrarToast('Práctica completada. ¡Bien hecho!', 'achievement');
+            setTimeout(() => { timerEl.textContent = ''; }, 3000);
+          }
+        }, 1000);
+      });
+    });
+
+    // ================================================================
+    // WHATSAPP
+    // ================================================================
+
+    function poblarSelectWhatsApp() {
+      const sel = document.getElementById('waNoteSelect');
+      const filtradas = getNotasTema().sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+      sel.innerHTML = '<option value="">— Selecciona una nota —</option>';
+      filtradas.forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n.id;
+        opt.textContent = `${n.fecha} · ${n.estado} (${n.categoria})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    document.getElementById('waLoadNote').addEventListener('click', function() {
+      const id = document.getElementById('waNoteSelect').value;
+      if (!id) return;
+      const n = notas.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('waTitulo').value = `Nota del ${n.fecha}`;
+      document.getElementById('waContenido').value =
+        `Estado: ${n.estado}\nDetonante: ${n.detonante}\nCuerpo: ${n.cuerpo}\nRespuesta adulta: ${n.respuesta}\nAprendizaje: ${n.aprendizaje}${n.pareja ? '\nNota pareja: ' + n.pareja : ''}`;
+      document.getElementById('waTipo').value = 'nota';
+      mostrarToast('Nota cargada.', 'info');
+    });
+
+    let lastWAText = '';
+    document.getElementById('waBuild').addEventListener('click', function() {
+      const tipo = document.getElementById('waTipo').value;
+      const titulo = document.getElementById('waTitulo').value.trim() || 'Compartir';
+      const contenido = document.getElementById('waContenido').value.trim() || 'Sin contenido.';
+      const header = {
+        nota: '📝 Nota individual',
+        pareja: '🫶 Nota de pareja',
+        semanal: '📋 Resumen semanal',
+        progreso: '📈 Estado de progreso'
+      }[tipo] || '📝 Nota';
+      const t = getTemaActivo();
+      const text = `${header}\n${t.icono || '🌱'} ${t.nombre}\n${titulo}\n${'-'.repeat(Math.min(titulo.length, 30))}\n\n${contenido}\n\n— Ser · Ecosistema de Sanación Interior`;
+      lastWAText = text;
+      document.getElementById('waPreview').innerHTML = `
+        <div style="white-space:pre-wrap;">${escapeHTML(text)}</div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:6px 0;">
+        <p style="color:var(--muted);font-size:.75rem;">Listo para copiar o enviar.</p>
+      `;
+      mostrarToast('Vista generada.', 'success');
+    });
+
+    document.getElementById('waCopy').addEventListener('click', async function() {
+      if (!lastWAText) { mostrarToast('Primero genera una vista.', 'error'); return; }
+      try {
+        await navigator.clipboard.writeText(lastWAText);
+        mostrarToast('Texto copiado al portapapeles.', 'success');
+      } catch { mostrarToast('No se pudo copiar automáticamente.', 'error'); }
+    });
+
+    document.getElementById('waOpen').addEventListener('click', function() {
+      if (!lastWAText) { mostrarToast('Primero genera una vista.', 'error'); return; }
+      window.open(`https://wa.me/?text=${encodeURIComponent(lastWAText)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('waClear').addEventListener('click', function() {
+      document.getElementById('waTitulo').value = '';
+      document.getElementById('waContenido').value = '';
+      document.getElementById('waPreview').innerHTML = '<div class="empty">Aquí aparecerá el texto listo para compartir.</div>';
+      lastWAText = '';
+      mostrarToast('Campos limpiados.', 'info');
+    });
+
+    // ================================================================
+    // TERMÓMETRO
+    // ================================================================
+
+    document.getElementById('termometro').addEventListener('input', function() {
+      document.getElementById('termometroValor').textContent = this.value;
+    });
+
+    document.getElementById('guardarTermometro').addEventListener('click', function() {
+      const val = parseInt(document.getElementById('termometro').value);
+      termometroData[today()] = val;
+      saveAll();
+      document.getElementById('ultimoTermometro').textContent = `Último registro: ${val}/10 (hoy)`;
+      this.classList.add('respirando-btn');
+      setTimeout(() => this.classList.remove('respirando-btn'), 2000);
+      mostrarToast(`Estado registrado: ${val}/10`, 'success');
+    });
+
+    // ================================================================
+    // PREGUNTA SEMANAL
+    // ================================================================
+
+    document.getElementById('cambiarPregunta').addEventListener('click', function() {
+      const idx = Math.floor(Math.random() * PREGUNTAS_PAREJA.length);
+      preguntaActual = PREGUNTAS_PAREJA[idx];
+      saveAll();
+      document.getElementById('preguntaTexto').textContent = `"${preguntaActual}"`;
+      mostrarToast('Nueva pregunta generada.', 'info');
+    });
+
+    document.getElementById('exportarPregunta').addEventListener('click', function() {
+      const text = `💞 Pregunta de la semana:\n\n"${preguntaActual}"\n\n— Compartido desde Ser · Ecosistema de Sanación Interior`;
+      document.getElementById('waTitulo').value = 'Pregunta para la pareja';
+      document.getElementById('waContenido').value = text;
+      document.getElementById('waTipo').value = 'pareja';
+      switchTab('whatsapp');
+      document.getElementById('waBuild').click();
+      mostrarToast('Pregunta exportada a WhatsApp.', 'success');
+    });
+
+    // ================================================================
+    // VALORES
+    // ================================================================
+
+    document.getElementById('agregarValor').addEventListener('click', function() {
+      const input = document.getElementById('nuevoValor');
+      const val = input.value.trim();
+      if (!val) { mostrarToast('Escribe un valor.', 'error'); return; }
+      if (valores.length >= 5) { mostrarToast('Máximo 5 valores.', 'error'); return; }
+      if (valores.includes(val)) { mostrarToast('Este valor ya está añadido.', 'error'); return; }
+      valores.push(val);
+      saveAll();
+      renderValores();
+      input.value = '';
+      mostrarToast(`Valor "${val}" añadido.`, 'success');
+    });
+
+    document.getElementById('nuevoValor').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('agregarValor').click();
+      }
+    });
+
+    // ================================================================
+    // DESFUSIÓN
+    // ================================================================
+
+    function aplicarDesfusion(textareaId) {
+      const textarea = document.getElementById(textareaId);
+      if (!textarea) return;
+      const texto = textarea.value.trim();
+      if (!texto) { mostrarToast('Escribe primero un pensamiento para reformular.', 'error'); return; }
+      const reformulado = texto.replace(/\bSoy\b/g, 'Estoy teniendo el pensamiento de que soy')
+                               .replace(/\bsoy\b/g, 'estoy teniendo el pensamiento de que soy');
+      if (reformulado === texto) {
+        textarea.value = `Estoy teniendo el pensamiento de que: ${texto}`;
+      } else {
+        textarea.value = reformulado;
+      }
+      textarea.dispatchEvent(new Event('input'));
+      textarea.focus();
+      mostrarToast('Pensamiento reformulado.', 'success');
+    }
+
+    document.getElementById('btnDesfusionCuadernillo').addEventListener('click', function() {
+      aplicarDesfusion('respuesta');
+    });
+
+    document.getElementById('btnDesfusionDiario').addEventListener('click', function() {
+      aplicarDesfusion('diarioTexto');
+    });
+
+    // ================================================================
+    // DIARIO PREGUNTAS
+    // ================================================================
+
+    function actualizarPreguntaDiario() {
+      const faseSelect = document.getElementById('fase');
+      const fase = faseSelect ? faseSelect.value : 'Estabilización';
+      const preguntas = PREGUNTAS_DIARIO[fase] || PREGUNTAS_DIARIO['Estabilización'];
+      const pregunta = preguntas[Math.floor(Math.random() * preguntas.length)];
+      document.getElementById('preguntaGuiada').textContent = `📝 ${pregunta}`;
+    }
+
+    document.getElementById('fase')?.addEventListener('change', actualizarPreguntaDiario);
+
+    // ================================================================
+    // CONTADORES
+    // ================================================================
+
+    function initCharCounter(id, counterId, max) {
+      const el = document.getElementById(id);
+      const counter = document.getElementById(counterId);
+      if (!el || !counter) return;
+      el.addEventListener('input', function() {
+        const len = this.value.length;
+        counter.textContent = `${len} / ${max}`;
+        if (len > max) counter.style.color = 'var(--danger)';
+        else counter.style.color = 'var(--muted)';
+      });
+    }
+    initCharCounter('respuesta', 'respuestaCounter', 500);
+    initCharCounter('aprendizaje', 'aprendizajeCounter', 500);
+    initCharCounter('pareja', 'parejaCounter', 500);
+    initCharCounter('diarioTexto', 'diarioTextoCounter', 1000);
+    initCharCounter('diarioGratitud', 'diarioGratitudCounter', 300);
+    initCharCounter('diarioPreguntaRespuesta', 'diarioPreguntaCounter', 500);
+
+    // ================================================================
+    // MODO OSCURO
+    // ================================================================
+
+    function aplicarTheme(tema) {
+      document.documentElement.setAttribute('data-theme', tema);
+      document.getElementById('toggleDark').textContent = tema === 'dark' ? '☀️' : '🌙';
+      theme = tema;
+      saveData(STORAGE_THEME, theme);
+    }
+
+    document.getElementById('toggleDark').addEventListener('click', function() {
+      const nuevo = theme === 'light' ? 'dark' : 'light';
+      aplicarTheme(nuevo);
+      mostrarToast(`Modo ${nuevo === 'dark' ? 'oscuro' : 'claro'} activado.`, 'info');
+    });
+
+    // ================================================================
+    // NOTAS
+    // ================================================================
+
+    document.getElementById('noteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const t = getTemaActivo();
+      const nota = {
+        id: editingId || makeId(),
+        tema: config.temaActivo,
+        fecha: document.getElementById('fecha').value.trim(),
+        fase: document.getElementById('fase').value.trim(),
+        categoria: document.getElementById('categoria').value.trim(),
+        estado: document.getElementById('estado').value.trim(),
+        detonante: document.getElementById('detonante').value.trim(),
+        cuerpo: document.getElementById('cuerpo').value.trim(),
+        respuesta: document.getElementById('respuesta').value.trim().slice(0, 500),
+        aprendizaje: document.getElementById('aprendizaje').value.trim().slice(0, 500),
+        pareja: document.getElementById('pareja').value.trim().slice(0, 500)
+      };
+      if (!nota.fecha || !nota.fase || !nota.categoria || !nota.estado || !nota.detonante || !nota.cuerpo || !nota.respuesta || !nota.aprendizaje) {
+        mostrarToast('Completa todos los campos obligatorios.', 'error');
+        return;
+      }
+      if (editingId) {
+        notas = notas.map(n => n.id === editingId ? nota : n);
+      } else {
+        notas.push(nota);
+      }
+      saveAll();
+      renderNotas();
+      document.getElementById('saveBtn').textContent = 'Guardar nota';
+      editingId = null;
+      document.getElementById('noteForm').reset();
+      document.getElementById('fecha').value = today();
+      document.querySelectorAll('#noteForm .char-counter').forEach(el => el.textContent = '0 / ' + (el.id.includes('respuesta') ? '500' : el.id.includes('aprendizaje') ? '500' : '500'));
+      const btn = document.getElementById('saveBtn');
+      btn.classList.add('respirando-btn');
+      setTimeout(() => btn.classList.remove('respirando-btn'), 2000);
+      verificarLogros();
+      mostrarToast('Nota guardada.', 'success');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', function() {
+      document.getElementById('noteForm').reset();
+      document.getElementById('fecha').value = today();
+      document.getElementById('saveBtn').textContent = 'Guardar nota';
+      editingId = null;
+      document.querySelectorAll('#noteForm .char-counter').forEach(el => el.textContent = '0 / ' + (el.id.includes('respuesta') ? '500' : el.id.includes('aprendizaje') ? '500' : '500'));
+      mostrarToast('Formulario limpiado.', 'info');
+    });
+
+    window.editarNota = function(id) {
+      const n = notas.find(x => x.id === id);
+      if (!n) return;
+      editingId = id;
+      document.getElementById('fecha').value = n.fecha || '';
+      document.getElementById('fase').value = n.fase || '';
+      document.getElementById('categoria').value = n.categoria || '';
+      document.getElementById('estado').value = n.estado || '';
+      document.getElementById('detonante').value = n.detonante || '';
+      document.getElementById('cuerpo').value = n.cuerpo || '';
+      document.getElementById('respuesta').value = n.respuesta || '';
+      document.getElementById('aprendizaje').value = n.aprendizaje || '';
+      document.getElementById('pareja').value = n.pareja || '';
+      document.getElementById('saveBtn').textContent = 'Actualizar nota';
+      ['respuesta', 'aprendizaje', 'pareja'].forEach(f => {
+        const el = document.getElementById(f);
+        const counter = document.getElementById(f + 'Counter');
+        if (el && counter) {
+          const max = f === 'respuesta' ? 500 : f === 'aprendizaje' ? 500 : 500;
+          counter.textContent = `${el.value.length} / ${max}`;
+        }
+      });
+      switchTab('cuadernillo');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      mostrarToast('Cargando nota para editar...', 'info');
+    };
+
+    window.eliminarNota = function(id) {
+      if (!confirm('¿Eliminar esta nota?')) return;
+      notas = notas.filter(n => n.id !== id);
+      saveAll();
+      renderNotas();
+      if (editingId === id) {
+        editingId = null;
+        document.getElementById('saveBtn').textContent = 'Guardar nota';
+        document.getElementById('noteForm').reset();
+        document.getElementById('fecha').value = today();
+      }
+      verificarLogros();
+      mostrarToast('Nota eliminada.', 'info');
+    };
+
+    // ================================================================
+    // DIARIO
+    // ================================================================
+
+    document.getElementById('diarioForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fecha = document.getElementById('diarioFecha').value.trim();
+      const pregunta = document.getElementById('preguntaGuiada').textContent.replace('📝 ', '');
+      const respuesta = document.getElementById('diarioPreguntaRespuesta').value.trim().slice(0, 500);
+      const texto = document.getElementById('diarioTexto').value.trim().slice(0, 1000);
+      const gratitud = document.getElementById('diarioGratitud').value.trim().slice(0, 300);
+      if (!fecha || (!texto && !gratitud && !respuesta)) { mostrarToast('Completa fecha y al menos un campo.', 'error'); return; }
+      diario.push({ id: makeId(), fecha, pregunta, respuesta, texto, gratitud });
+      saveAll();
+      renderDiario();
+      document.getElementById('diarioForm').reset();
+      document.getElementById('diarioFecha').value = today();
+      document.getElementById('diarioTextoCounter').textContent = '0 / 1000';
+      document.getElementById('diarioGratitudCounter').textContent = '0 / 300';
+      document.getElementById('diarioPreguntaCounter').textContent = '0 / 500';
+      mostrarToast('Reflexión guardada.', 'success');
+    });
+
+    document.getElementById('diarioClear').addEventListener('click', function() {
+      document.getElementById('diarioForm').reset();
+      document.getElementById('diarioFecha').value = today();
+      document.getElementById('diarioTextoCounter').textContent = '0 / 1000';
+      document.getElementById('diarioGratitudCounter').textContent = '0 / 300';
+      document.getElementById('diarioPreguntaCounter').textContent = '0 / 500';
+      mostrarToast('Campos limpiados.', 'info');
+    });
+
+    // ================================================================
+    // NUEVO TEMA
+    // ================================================================
+
+    document.getElementById('nuevoTemaBtn').addEventListener('click', function() {
+      const nombre = document.getElementById('nuevoTemaNombre').value.trim();
+      const icono = document.getElementById('nuevoTemaIcono').value.trim() || '🌱';
+      const desc = document.getElementById('nuevoTemaDesc').value.trim() || 'Tema personalizado';
+      const fasesRaw = document.getElementById('nuevoTemaFases').value.trim();
+      const catsRaw = document.getElementById('nuevoTemaCategorias').value.trim();
+      if (!nombre) { mostrarToast('El nombre es obligatorio.', 'error'); return; }
+      const id = nombre.toLowerCase().replace(/[^a-z0-9]/g, '_');
+      if (temas[id]) { mostrarToast('Ya existe un tema con ese nombre.', 'error'); return; }
+      temas[id] = {
+        nombre,
+        icono,
+        desc,
+        fases: fasesRaw ? fasesRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Fase 1', 'Fase 2', 'Fase 3', 'Fase 4'],
+        categorias: catsRaw ? catsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['General']
+      };
+      saveAll();
+      cargarInterfaz();
+      ['nuevoTemaNombre', 'nuevoTemaIcono', 'nuevoTemaDesc', 'nuevoTemaFases', 'nuevoTemaCategorias'].forEach(id => document.getElementById(id).value = '');
+      mostrarToast(`Tema "${nombre}" creado.`, 'success');
+    });
+
+    // ================================================================
+    // EXPORTACIÓN/IMPORTACIÓN DE DATOS PERSONALES
+    // ================================================================
+
+    document.getElementById('exportarDatosPersonales').addEventListener('click', function() {
+      const datos = {
+        version: '5.0',
+        fecha: new Date().toISOString(),
+        notas,
+        diario,
+        config,
+        termometroData,
+        preguntaActual,
+        valores,
+        theme,
+        logros: logrosDesbloqueados,
+        meta: metaData,
+        estadoActual,
+        testResultado: testResultadoGuardado
+      };
+      const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ser_datos_personales_${today()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      registrarExportoPersonal();
+      mostrarToast('Datos personales exportados correctamente.', 'success');
+    });
+
+    document.getElementById('importarDatosPersonalesInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!confirm('⚠️ Al importar, tus datos personales actuales serán reemplazados. ¿Quieres continuar?')) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const datos = JSON.parse(ev.target.result);
+          if (!datos.notas || !datos.diario) {
+            mostrarToast('Archivo inválido. Faltan datos personales.', 'error');
+            return;
+          }
+          notas = datos.notas || [];
+          diario = datos.diario || [];
+          if (datos.config) config = datos.config;
+          if (datos.termometroData) termometroData = datos.termometroData;
+          if (datos.preguntaActual) preguntaActual = datos.preguntaActual;
+          if (datos.valores) valores = datos.valores;
+          if (datos.theme) theme = datos.theme;
+          if (datos.logros) logrosDesbloqueados = datos.logros;
+          if (datos.meta) metaData = datos.meta;
+          if (datos.estadoActual) estadoActual = datos.estadoActual;
+          if (datos.testResultado) testResultadoGuardado = datos.testResultado;
+          saveAll();
+          cargarInterfaz();
+          mostrarToast('Datos personales importados correctamente.', 'success');
+          document.getElementById('importStatus').textContent = `Importado desde: ${datos.fecha || 'fecha desconocida'}`;
+        } catch (err) {
+          mostrarToast('Error al leer el archivo.', 'error');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
+      this.value = '';
+    });
+
+    // ================================================================
+    // EXPORTACIÓN/IMPORTACIÓN DE ESTRUCTURA
+    // ================================================================
+
+    function exportarEstructura() {
+      const datos = {
+        version: '5.0',
+        fecha: new Date().toISOString(),
+        temas: estructura.temas,
+        tests: estructura.tests,
+        meditaciones: estructura.meditaciones,
+        tarjetas: estructura.tarjetas,
+        estilos: estructura.estilos
+      };
+      const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ser_estructura_${today()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast('Estructura exportada correctamente.', 'success');
+    }
+
+    function importarEstructura(file) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const datos = JSON.parse(ev.target.result);
+          if (!datos.temas && !datos.tests && !datos.meditaciones && !datos.tarjetas && !datos.estilos) {
+            mostrarToast('El archivo no contiene una estructura válida.', 'error');
+            return;
+          }
+          // Fusionar (sobrescribir)
+          if (datos.temas) {
+            for (const key in datos.temas) {
+              estructura.temas[key] = datos.temas[key];
+            }
+            temas = { ...estructura.temas };
+          }
+          if (datos.tests) {
+            for (const key in datos.tests) {
+              estructura.tests[key] = datos.tests[key];
+            }
+          }
+          if (datos.meditaciones) {
+            for (const key in datos.meditaciones) {
+              estructura.meditaciones[key] = datos.meditaciones[key];
+            }
+          }
+          if (datos.tarjetas) {
+            for (const key in datos.tarjetas) {
+              estructura.tarjetas[key] = datos.tarjetas[key];
+            }
+          }
+          if (datos.estilos) {
+            estructura.estilos = datos.estilos;
+            aplicarEstilosPersonalizados(estructura.estilos);
+          }
+          saveData(STORAGE_ESTRUCTURA, estructura);
+          cargarInterfaz();
+          renderizarMeditaciones();
+          renderizarTarjetas();
+          actualizarSelectoresTests();
+          mostrarToast('Estructura importada y fusionada correctamente.', 'success');
+          document.getElementById('estructuraStatus').textContent = `Importado desde: ${datos.fecha || 'fecha desconocida'}`;
+        } catch (err) {
+          mostrarToast('Error al leer el archivo.', 'error');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function aplicarEstilosPersonalizados(estilos) {
+      if (!estilos || !estilos.colores) return;
+      const root = document.documentElement;
+      const c = estilos.colores;
+      if (c.fondo) root.style.setProperty('--bg', c.fondo);
+      if (c.panel) root.style.setProperty('--panel', c.panel);
+      if (c.texto) root.style.setProperty('--text', c.texto);
+      if (c.primario) root.style.setProperty('--primary', c.primario);
+      if (c.secundario) root.style.setProperty('--secondary', c.secundario);
+      if (c.acento) root.style.setProperty('--accent', c.acento);
+      if (estilos.modo === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (estilos.modo === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    }
+
+    // ----- RENDER MEDITACIONES -----
+    function renderizarMeditaciones() {
+      const container = document.getElementById('meditacionesContainer');
+      if (!container) return;
+      const meds = estructura.meditaciones || {};
+      const keys = Object.keys(meds);
+      if (!keys.length) {
+        container.innerHTML = '<div class="empty">No hay meditaciones disponibles. Importa una desde la estructura.</div>';
+        return;
+      }
+      container.innerHTML = keys.map(key => {
+        const m = meds[key];
+        return `
+          <div class="meditacion-item">
+            <h4>🧘 ${escapeHTML(m.titulo || 'Meditación')}</h4>
+            <p>${escapeHTML(m.descripcion || 'Sin descripción.')}</p>
+            <p style="font-size:.8rem; color:var(--muted);">Duración: ${escapeHTML(String(m.duracion || 5))} minutos</p>
+            <button class="btn-practica meditar" data-meditacion="${escapeHTML(key)}" style="margin-right:4px;">Iniciar meditación</button>
+            <div class="timer" id="timer-med-${escapeHTML(key)}"></div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.meditar').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const key = this.dataset.meditacion;
+          const med = estructura.meditaciones[key];
+          if (!med) return;
+          const timerEl = document.getElementById(`timer-med-${key}`);
+          if (!timerEl) return;
+          const duracion = (med.duracion || 5) * 60;
+          timerEl.textContent = `${duracion}s`;
+          this.disabled = true;
+          let tiempoRestante = duracion;
+          const intervalo = setInterval(() => {
+            tiempoRestante--;
+            timerEl.textContent = `${tiempoRestante}s`;
+            if (tiempoRestante <= 0) {
+              clearInterval(intervalo);
+              timerEl.textContent = '✅ Completado';
+              this.disabled = false;
+              mostrarToast('Meditación completada. ¡Bien hecho!', 'achievement');
+              setTimeout(() => { timerEl.textContent = ''; }, 3000);
+            }
+          }, 1000);
+        });
+      });
+    }
+
+    // ----- RENDER TARJETAS -----
+    function renderizarTarjetas() {
+      const container = document.getElementById('tarjetasContainer');
+      if (!container) return;
+      const tarjetas = estructura.tarjetas || {};
+      const keys = Object.keys(tarjetas);
+      if (!keys.length) {
+        container.innerHTML = '<div class="empty">No hay juegos de tarjetas disponibles. Importa uno desde la estructura.</div>';
+        return;
+      }
+      container.innerHTML = keys.map(key => {
+        const t = tarjetas[key];
+        const pares = t.pares || [];
+        return `
+          <div class="tarjeta-item" data-tarjeta="${escapeHTML(key)}">
+            <h4>🃏 ${escapeHTML(t.titulo || 'Juego de tarjetas')}</h4>
+            <p>${escapeHTML(t.descripcion || 'Sin descripción.')}</p>
+            <button class="secondary iniciar-tarjeta" data-tarjeta="${escapeHTML(key)}">Iniciar juego</button>
+            <div class="flashcard-container" id="flashcard-${escapeHTML(key)}">
+              <div class="card" id="flashcard-card-${escapeHTML(key)}">
+                <span>Haz clic en "Mostrar respuesta"</span>
+              </div>
+              <div class="controls">
+                <button class="secondary show-answer" data-tarjeta="${escapeHTML(key)}">Mostrar respuesta</button>
+                <button class="secondary next-card" data-tarjeta="${escapeHTML(key)}">Siguiente ➜</button>
+              </div>
+              <div style="margin-top:3px; font-size:.75rem; color:var(--muted);">Tarjeta <span class="flashcard-index" data-tarjeta="${escapeHTML(key)}">1</span> de ${pares.length}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Inicializar cada juego
+      keys.forEach(key => {
+        const t = tarjetas[key];
+        const pares = t.pares || [];
+        if (!pares.length) return;
+        let indice = 0;
+        let mostrandoRespuesta = false;
+
+        const contenedor = document.getElementById(`flashcard-${key}`);
+        const card = document.getElementById(`flashcard-card-${key}`);
+        const idxSpan = document.querySelector(`.flashcard-index[data-tarjeta="${key}"]`);
+        const btnIniciar = document.querySelector(`.iniciar-tarjeta[data-tarjeta="${key}"]`);
+        const btnShow = document.querySelector(`.show-answer[data-tarjeta="${key}"]`);
+        const btnNext = document.querySelector(`.next-card[data-tarjeta="${key}"]`);
+
+        if (!contenedor) return;
+
+        function mostrarTarjeta() {
+          if (indice >= pares.length) {
+            card.innerHTML = '<span>🎉 ¡Has completado todas las tarjetas!</span>';
+            if (idxSpan) idxSpan.textContent = pares.length;
+            if (btnShow) btnShow.disabled = true;
+            if (btnNext) btnNext.disabled = true;
+            return;
+          }
+          const par = pares[indice];
+          card.innerHTML = `<span>${escapeHTML(mostrandoRespuesta ? (par.respuesta || '') : (par.pregunta || ''))}</span>`;
+          if (idxSpan) idxSpan.textContent = indice + 1;
+          if (btnShow) btnShow.disabled = false;
+          if (btnNext) btnNext.disabled = false;
+        }
+
+        btnIniciar?.addEventListener('click', function() {
+          contenedor.style.display = 'block';
+          indice = 0;
+          mostrandoRespuesta = false;
+          mostrarTarjeta();
+        });
+
+        btnShow?.addEventListener('click', function() {
+          if (indice >= pares.length) return;
+          mostrandoRespuesta = !mostrandoRespuesta;
+          mostrarTarjeta();
+        });
+
+        btnNext?.addEventListener('click', function() {
+          if (indice >= pares.length) return;
+          mostrandoRespuesta = false;
+          indice++;
+          mostrarTarjeta();
+        });
+      });
+    }
+
+    // ----- TESTS DESDE ESTRUCTURA -----
+    function actualizarSelectoresTests() {
+      const container = document.getElementById('testSelector');
+      if (!container) return;
+      const tests = estructura.tests || {};
+      const keys = Object.keys(tests);
+      if (!keys.length) {
+        container.innerHTML = '<p style="color:var(--muted);">No hay tests disponibles.</p>';
+        return;
+      }
+      container.innerHTML = keys.map(key => {
+        const t = tests[key];
+        return `<button data-test="${escapeHTML(key)}" ${key === testActual ? 'class="active-test"' : ''}>${escapeHTML(t.icono || '🧪')} ${escapeHTML(t.titulo || key)}</button>`;
+      }).join('');
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function() {
+          container.querySelectorAll('button').forEach(b => b.classList.remove('active-test'));
+          this.classList.add('active-test');
+          testActual = this.dataset.test;
+          renderizarTest(testActual);
+          document.getElementById('testResultado').style.display = 'none';
+          document.getElementById('testContainer').style.display = 'block';
+        });
+      });
+    }
+
+    function renderizarTest(tipo) {
+      const test = estructura.tests[tipo];
+      if (!test) {
+        mostrarToast('Test no encontrado.', 'error');
+        return;
+      }
+      const container = document.getElementById('testContainer');
+      const resultadoDiv = document.getElementById('testResultado');
+      resultadoDiv.style.display = 'none';
+      container.style.display = 'block';
+
+      let html = `<h3 style="margin-top:0; color:var(--secondary);">${escapeHTML(test.icono || '🧪')} ${escapeHTML(test.titulo || 'Test')}</h3>
+                  <p style="font-size:.85rem; color:var(--muted); margin-bottom:8px;">${escapeHTML(test.instrucciones || '')}</p>`;
+
+      if (test.tipo === 'grupos') {
+        const preguntas = test.preguntas || [];
+        preguntas.forEach((p, idx) => {
+          html += `
+            <div class="test-pregunta">
+              <span class="pregunta-texto">${idx+1}. ${escapeHTML(p.texto || '')}</span>
+              <div class="opciones">
+                ${[1,2,3,4,5].map(val => `
+                  <label><input type="radio" name="test_${p.id}" value="${val}" required> ${val}</label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+      } else if (test.tipo === 'puntuacion_unica') {
+        const preguntas = test.preguntas || [];
+        preguntas.forEach((p, idx) => {
+          html += `
+            <div class="test-pregunta">
+              <span class="pregunta-texto">${idx+1}. ${escapeHTML(p.texto || '')}</span>
+              <div class="opciones">
+                ${[1,2,3,4,5].map(val => `
+                  <label><input type="radio" name="test_${p.id}" value="${val}" required> ${val}</label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `<div class="actions"><button class="primary" id="btnCalcularTest">🔍 Calcular resultados</button></div>`;
+      container.innerHTML = html;
+
+      document.getElementById('btnCalcularTest')?.addEventListener('click', function() {
+        calcularTestDesdeEstructura(tipo);
+      });
+    }
+
+    function calcularTestDesdeEstructura(tipo) {
+      const test = estructura.tests[tipo];
+      if (!test) return;
+      const container = document.getElementById('testContainer');
+      const radios = container.querySelectorAll('input[type="radio"]:checked');
+      const totalPreguntas = test.preguntas.length;
+      if (radios.length < totalPreguntas) {
+        mostrarToast('Responde todas las preguntas.', 'error');
+        return;
+      }
+
+      let resultado = {};
+
+      if (test.tipo === 'grupos') {
+        const puntuaciones = {};
+        const grupos = test.grupos || {};
+        for (const key in grupos) {
+          puntuaciones[key] = 0;
+        }
+        test.preguntas.forEach(p => {
+          const radio = container.querySelector(`input[name="test_${p.id}"]:checked`);
+          if (radio) puntuaciones[p.grupo] += parseInt(radio.value);
+        });
+        resultado = { tipo: 'grupos', puntuaciones, etiquetas: {}, colores: {} };
+        for (const key in grupos) {
+          resultado.etiquetas[key] = grupos[key].nombre;
+          resultado.colores[key] = grupos[key].color;
+        }
+      } else if (test.tipo === 'puntuacion_unica') {
+        let total = 0;
+        test.preguntas.forEach((p, idx) => {
+          const radio = container.querySelector(`input[name="test_${p.id}"]:checked`);
+          if (radio) {
+            let val = parseInt(radio.value);
+            if (p.inverso) val = 6 - val;
+            total += val;
+          }
+        });
+        resultado = { tipo: 'puntuacion_unica', puntuacion: total, maximo: totalPreguntas * 5 };
+      }
+
+      testResultadoGuardado = { fecha: new Date().toISOString(), test: tipo, ...resultado };
+      saveAll();
+      mostrarResultadoTest(resultado);
+    }
+
+    function mostrarResultadoTest(resultado) {
+      const container = document.getElementById('testContainer');
+      const resultadoDiv = document.getElementById('testResultado');
+      container.style.display = 'none';
+      resultadoDiv.style.display = 'block';
+
+      const grafico = document.getElementById('testGrafico');
+      const resumen = document.getElementById('testResumen');
+
+      if (resultado.tipo === 'grupos') {
+        const max = 20;
+        let html = '';
+        let maxPuntuacion = 0;
+        let nombreMax = '';
+        for (const [key, val] of Object.entries(resultado.puntuaciones)) {
+          if (val > maxPuntuacion) { maxPuntuacion = val; nombreMax = resultado.etiquetas[key]; }
+          const nivel = val <= 8 ? 'Bajo' : val <= 14 ? 'Medio' : 'Alto';
+          const color = escapeHTML(resultado.colores[key] || '#7a9b8b');
+          html += `
+            <div class="barra-resultado">
+              <span class="etiqueta">${escapeHTML(resultado.etiquetas[key] || '')}</span>
+              <div class="barra">
+                <div class="relleno" style="width:${(val/max)*100}%; background:${color};"></div>
+              </div>
+              <span class="valor">${val}</span>
+              <span class="nivel">${nivel}</span>
+            </div>
+          `;
+        }
+        grafico.innerHTML = html;
+        resumen.innerHTML = `
+          <p><strong>🔍 Dimensión más activa:</strong> ${escapeHTML(nombreMax || '')} (${maxPuntuacion}/20)</p>
+          <p style="font-style:italic; color:var(--muted);">Este resultado es una guía. Si no resuena contigo, puedes elegir otro tema libremente.</p>
+        `;
+      } else if (resultado.tipo === 'puntuacion_unica') {
+        const total = resultado.puntuacion;
+        const maximo = resultado.maximo;
+        const porcentaje = Math.round((total / maximo) * 100);
+        let nivel = 'Bajo';
+        if (porcentaje >= 70) nivel = 'Alto';
+        else if (porcentaje >= 40) nivel = 'Medio';
+        grafico.innerHTML = `
+          <div class="barra-resultado">
+            <span class="etiqueta">Autocompasión</span>
+            <div class="barra">
+              <div class="relleno" style="width:${porcentaje}%; background:var(--secondary);"></div>
+            </div>
+            <span class="valor">${total}</span>
+            <span class="nivel">${nivel}</span>
+          </div>
+        `;
+        resumen.innerHTML = `
+          <p><strong>🧘 Nivel de autocompasión:</strong> ${nivel} (${total}/${maximo})</p>
+          ${nivel === 'Alto' ? '<p>¡Tienes una relación amable contigo mismo! Sigue cultivándola.</p>' :
+            nivel === 'Medio' ? '<p>Estás en el camino. Puedes fortalecer tu autocompasión con prácticas diarias.</p>' :
+            '<p>Te recomendamos trabajar la autocompasión. Empieza por hablarte con más ternura.</p>'}
+        `;
+      }
+
+      document.getElementById('btnIrCuadernilloTest')?.addEventListener('click', function() {
+        if (config.temaActivo !== '5heridas') {
+          config.temaActivo = '5heridas';
+          saveAll();
+          cargarInterfaz();
+        }
+        switchTab('cuadernillo');
+      });
+
+      document.getElementById('btnReiniciarTest')?.addEventListener('click', function() {
+        document.getElementById('testContainer').style.display = 'block';
+        document.getElementById('testResultado').style.display = 'none';
+        renderizarTest(testActual);
+      });
+    }
+
+    // ================================================================
+    // LOGROS
+    // ================================================================
+
+    const LOGROS_DEF = [
+      { id: 'primera', icono: '🌟', nombre: 'Primera reflexión', desc: 'Escribiste tu primera nota.', check: (n) => n >= 1 },
+      { id: 'cinco', icono: '📝', nombre: '5 reflexiones', desc: 'Alcanzaste las 5 notas.', check: (n) => n >= 5 },
+      { id: 'diez', icono: '📚', nombre: '10 reflexiones', desc: 'Llegaste a las 10 notas.', check: (n) => n >= 10 },
+      { id: 'explorador', icono: '🧭', nombre: 'Explorador', desc: 'Notas en 3 temas diferentes.', check: (n, themes) => themes >= 3 },
+      { id: 'racha3', icono: '🔥', nombre: 'Racha de 3 días', desc: '3 días seguidos escribiendo.', check: (n, streak) => streak >= 3 },
+      { id: 'racha7', icono: '🌟', nombre: 'Racha de 7 días', desc: '7 días seguidos escribiendo.', check: (n, streak) => streak >= 7 },
+      { id: 'maestro', icono: '🏆', nombre: 'Maestro interior', desc: '15 notas en total.', check: (n) => n >= 15 }
+    ];
+
+    function calcularRacha() {
+      if (notas.length === 0) return 0;
+      const fechas = notas.map(n => new Date(n.date).toISOString().slice(0, 10));
+      const fechasUnicas = [...new Set(fechas)].sort();
+      let racha = 0;
+      const hoy = new Date().toISOString().slice(0, 10);
+      let fechaActual = hoy;
+      for (let i = 0; i < fechasUnicas.length; i++) {
+        if (fechasUnicas.includes(fechaActual)) {
+          racha++;
+          const d = new Date(fechaActual);
+          d.setDate(d.getDate() - 1);
+          fechaActual = d.toISOString().slice(0, 10);
+        } else {
+          break;
+        }
+      }
+      return racha;
+    }
+
+    function contarTemas() {
+      const temasSet = new Set(notas.map(n => n.tema));
+      return temasSet.size;
+    }
+
+    function verificarLogros() {
+      const total = notas.length;
+      const racha = calcularRacha();
+      const temasDistintos = contarTemas();
+
+      LOGROS_DEF.forEach(logro => {
+        if (logrosDesbloqueados.some(l => l.id === logro.id)) return;
+        let cumple = false;
+        if (logro.id === 'explorador') {
+          cumple = logro.check(total, temasDistintos);
+        } else if (logro.id === 'racha3' || logro.id === 'racha7') {
+          cumple = logro.check(total, racha);
+        } else {
+          cumple = logro.check(total);
+        }
+        if (cumple) {
+          logrosDesbloqueados.push({
+            id: logro.id,
+            fecha: new Date().toISOString(),
+            icono: logro.icono,
+            nombre: logro.nombre,
+            desc: logro.desc
+          });
+          saveAll();
+          mostrarToast(`🏆 ¡Logro desbloqueado! ${logro.icono} ${logro.nombre}`, 'achievement', 4000);
+          renderLogros();
+        }
+      });
+    }
+
+    function renderLogros() {
+      const container = document.getElementById('logrosList');
+      if (!container) return;
+
+      if (logrosDesbloqueados.length === 0) {
+        container.innerHTML = `<div class="empty">Aún no has desbloqueado logros. Sigue escribiendo reflexiones.</div>`;
+        return;
+      }
+
+      const todosLosLogros = LOGROS_DEF.map(def => {
+        const desbloqueado = logrosDesbloqueados.find(l => l.id === def.id);
+        return {
+          ...def,
+          desbloqueado: !!desbloqueado,
+          fecha: desbloqueado ? desbloqueado.fecha : null
+        };
+      });
+
+      container.innerHTML = todosLosLogros.map(logro => `
+        <div class="logro-item ${logro.desbloqueado ? '' : 'bloqueado'}">
+          <span class="icono">${logro.desbloqueado ? logro.icono : '❓'}</span>
+          <div class="nombre">${logro.nombre}</div>
+          <div class="desc">${logro.desc}</div>
+          ${logro.desbloqueado ? `<div class="fecha">Desbloqueado el ${new Date(logro.fecha).toLocaleDateString('es-ES')}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // ================================================================
+    // NAVEGACIÓN
+    // ================================================================
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.tabs button').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      const activeBtn = document.querySelector(`.tabs button[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.setAttribute('aria-selected', 'true');
+      }
+      document.querySelectorAll('.nav-sticky .tabs button').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabId) btn.classList.add('active');
+      });
+      if (tabId === 'progreso') { actualizarProgreso(); renderCalendario(); renderStatsSemanales(); }
+      if (tabId === 'dashboard') actualizarDashboards();
+      if (tabId === 'cuadernillo') renderNotas();
+      if (tabId === 'whatsapp') poblarSelectWhatsApp();
+      if (tabId === 'diario') renderDiario();
+      if (tabId === 'logros') renderLogros();
+      if (tabId === 'temas') renderTemasConfig();
+      if (tabId === 'tests') {
+        actualizarSelectoresTests();
+        if (document.getElementById('testContainer').innerHTML.trim() === '') {
+          renderizarTest(testActual);
+        }
+      }
+      if (tabId === 'estructura') {
+        renderizarMeditaciones();
+        renderizarTarjetas();
+      }
+      if (tabId === 'practicas') {}
+    }
+    window.switchTab = switchTab;
+
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.addEventListener('click', function() { switchTab(this.dataset.tab); });
+    });
+    document.querySelectorAll('.nav-sticky .tabs button').forEach(btn => {
+      btn.addEventListener('click', function() { switchTab(this.dataset.tab); });
+    });
+
+    // Modo enfoque
+    let focusMode = false;
+    document.getElementById('toggleFocus').addEventListener('click', function() {
+      focusMode = !focusMode;
+      document.body.classList.toggle('modo-enfoque', focusMode);
+      this.classList.toggle('active-focus', focusMode);
+      this.textContent = focusMode ? '🎯 Salir enfoque' : '🎯 Enfoque';
+      if (focusMode) switchTab('cuadernillo');
+      mostrarToast(focusMode ? 'Modo enfoque activado' : 'Modo normal', 'info');
+    });
+
+    // Exportar PDF
+    document.getElementById('exportPDF').addEventListener('click', function() {
+      window.print();
+    });
+
+    // Botón "Ir a tema"
+    document.getElementById('btnIrTema')?.addEventListener('click', function() {
+      switchTab('temas');
+    });
+
+    // Botones de estructura
+    document.getElementById('exportarEstructuraBtn')?.addEventListener('click', exportarEstructura);
+    document.getElementById('importarEstructuraInput')?.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (confirm('⚠️ Al importar, la estructura actual se fusionará con la del archivo. ¿Quieres continuar?')) {
+        importarEstructura(file);
+      }
+      this.value = '';
+    });
+
+    // ================================================================
+    // CARGA INICIAL
+    // ================================================================
+
+    function cargarInterfaz() {
+      loadAll();
+      renderTemaSelector();
+      renderFormulario();
+      document.getElementById('fecha').value = today();
+      document.getElementById('diarioFecha').value = today();
+      renderNotas();
+      actualizarDashboards();
+      actualizarProgreso();
+      renderCalendario();
+      renderStatsSemanales();
+      poblarSelectWhatsApp();
+      renderDiario();
+      renderTemasConfig();
+      renderValores();
+      renderLogros();
+      aplicarTheme(theme);
+      document.querySelectorAll('#noteForm .char-counter').forEach(el => el.textContent = '0 / ' + (el.id.includes('respuesta') ? '500' : el.id.includes('aprendizaje') ? '500' : '500'));
+      document.getElementById('diarioTextoCounter').textContent = '0 / 1000';
+      document.getElementById('diarioGratitudCounter').textContent = '0 / 300';
+      document.getElementById('diarioPreguntaCounter').textContent = '0 / 500';
+      actualizarMeta();
+      actualizarSelectoresTests();
+      renderizarMeditaciones();
+      renderizarTarjetas();
+      if (estructura.estilos) aplicarEstilosPersonalizados(estructura.estilos);
+
+      if (estadoActual) {
+        document.querySelectorAll('.estado-btn').forEach(btn => {
+          btn.classList.toggle('active-estado', btn.dataset.estado === estadoActual);
+        });
+        mostrarPracticaRecomendada(estadoActual);
+      }
+
+      if (notas.length > 0) {
+        verificarLogros();
+      }
+    }
+
+    // ================================================================
+    // FIX 1: registro único del cambio de tema
+    // ----------------------------------------------------------------
+    // Antes, este addEventListener estaba DENTRO de cargarInterfaz().
+    // Como cargarInterfaz() se vuelve a llamar cada vez que cambia el
+    // tema, cada cambio añadía un listener nuevo sin quitar el
+    // anterior: al segundo cambio el evento se disparaba 2 veces, al
+    // tercero 3 veces, etc. (toasts duplicados, saveAll() en cascada).
+    //
+    // Regla aplicada: el addEventListener se registra UNA sola vez,
+    // fuera de cualquier función que se re-ejecute, y solo se encarga
+    // de actualizar estado + volver a pintar la interfaz.
+    // ================================================================
+    function manejarCambioDeTema() {
+      const select = document.getElementById('temaSelect');
+      const nuevoTema = temas[select.value]?.nombre || 'desconocido';
+      config.temaActivo = select.value;
+      saveAll();
+      cargarInterfaz();
+      mostrarToast(`Tema cambiado a "${nuevoTema}"`, 'info');
+    }
+    document.getElementById('temaSelect').addEventListener('change', manejarCambioDeTema);
+
+    // ================================================================
+    // FIX 4: recordatorio periódico de respaldo
+    // ----------------------------------------------------------------
+    // Toda la persistencia vive en localStorage del navegador. Si el
+    // usuario borra caché, cambia de dispositivo o usa modo incógnito,
+    // pierde sus datos si no ha exportado antes. Este bloque:
+    // 1) guarda la fecha del último export cada vez que se exporta,
+    // 2) avisa si han pasado 7+ días o se han creado 20+ notas nuevas
+    //    desde el último export,
+    // 3) avisa (una vez) si el almacenamiento está cerca de su límite.
+    // ================================================================
+    const STORAGE_ULTIMO_EXPORT = 'ser_ultimo_export';
+
+    function registrarExportoPersonal() {
+      saveData(STORAGE_ULTIMO_EXPORT, { fecha: new Date().toISOString(), totalNotas: notas.length });
+    }
+
+    function revisarRecordatorioDeRespaldo() {
+      const ultimo = loadData(STORAGE_ULTIMO_EXPORT, null);
+      if (!ultimo) {
+        if (notas.length >= 3) {
+          mostrarToast('💾 Aún no has exportado tus datos. Hazlo desde "Estructura" para no perder tu proceso.', 'info', 5000);
+        }
+        return;
+      }
+      const dias = (Date.now() - new Date(ultimo.fecha).getTime()) / (1000 * 60 * 60 * 24);
+      const notasNuevas = notas.length - (ultimo.totalNotas || 0);
+      if (dias >= 7 || notasNuevas >= 20) {
+        mostrarToast('💾 Han pasado varios días (o varias notas nuevas) desde tu último respaldo. Te recomendamos exportar tus datos personales.', 'info', 5000);
+      }
+    }
+
+    async function revisarCuotaDeAlmacenamiento() {
+      try {
+        if (navigator.storage && navigator.storage.estimate) {
+          const { usage, quota } = await navigator.storage.estimate();
+          if (quota && usage / quota > 0.8) {
+            mostrarToast('⚠️ El almacenamiento del navegador está casi lleno. Exporta y libera espacio para evitar perder datos.', 'error', 6000);
+          }
+        }
+      } catch (e) {
+        // Si el navegador no soporta la API, simplemente no se muestra el aviso.
+      }
+    }
+
+    cargarInterfaz();
+    revisarRecordatorioDeRespaldo();
+    revisarCuotaDeAlmacenamiento();
+
+    // ================================================================
+    // REGISTRO DEL SERVICE WORKER
+    // ----------------------------------------------------------------
+    // Requisito indispensable para que Chrome/Android ofrezca instalar
+    // la app. Sin esto, el manifest por sí solo no habilita el botón
+    // de instalación.
+    // ================================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((err) => {
+          console.warn('No se pudo registrar el service worker:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
