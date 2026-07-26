@@ -1,0 +1,145 @@
+/* ====================== BASE ====================== */
+.chart-container { position: relative; height: 100% !important; width: 100% !important; }
+body { font-family: 'Inter', system-ui, sans-serif; }
+
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --border: #e2e8f0;
+}
+.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --border: #334155;
+}
+body { background: var(--bg); color: var(--text); }
+
+.card {
+    background: var(--card);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.modal { animation: pop 0.3s ease-out; }
+@keyframes pop {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.photo {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.photo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.4);
+}
+
+select, input, textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+select:focus, input:focus, textarea:focus {
+    border-color: #38bdf8;
+    outline: none;
+}
+
+.toast { animation: slideIn 0.3s ease-out forwards; }
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ====================== ESTADO DE CONEXIÓN / SINCRONIZACIÓN ====================== */
+.sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-right: 6px;
+}
+.sync-online { background: #10b981; box-shadow: 0 0 6px #10b981; }
+.sync-offline { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+.sync-syncing { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: pulse 1s infinite; }
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ====================== BADGES DE ROL ====================== */
+.badge-rol {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.badge-admin { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.4); }
+.badge-supervisor { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); }
+.badge-tecnico { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+
+/* ====================== PANTALLAS DE AUTENTICACIÓN ====================== */
+#authScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(circle at top, #1e293b, #0f172a 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+}
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 0;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #94a3b8;
+}
+.auth-tab.active { background: #1e293b; color: #34d399; }
+
+#waitApprovalScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    background: rgba(15, 23, 42, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ====================== UTILIDADES ====================== */
+.locked-overlay {
+    opacity: 0.45;
+    pointer-events: none;
+    filter: grayscale(0.4);
+}
+.skeleton {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 37%, #1e293b 63%);
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+}
+@keyframes skeleton-loading {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}

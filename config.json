@@ -1,0 +1,37 @@
+{
+  "app": {
+    "nombre": "GESTOR RUTINA 2026",
+    "unidad": "Unidad Cerrada Monteflor",
+    "subtitulo": "OTIV Final",
+    "version": "2.0"
+  },
+  "etapas": ["ACACIA", "AZALEA"],
+  "estados": ["EN PROCESO", "ASIGNADA", "FINALIZADO"],
+  "eficazOpciones": ["SÍ", "NO"],
+  "coloresEstado": {
+    "EN PROCESO": "#f59e0b",
+    "ASIGNADA": "#3b82f6",
+    "FINALIZADO": "#10b981"
+  },
+  "coloresZona": ["#3b82f6", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#f43f5e"],
+  "foto": {
+    "maxAncho": 900,
+    "calidadJpeg": 0.78,
+    "maxPorSolicitud": 12
+  },
+  "auditoriaMaxRegistros": 500,
+  "roles": {
+    "admin": {
+      "etiqueta": "Administrador",
+      "permisos": ["crear", "editar", "eliminar", "generarOT", "notificar", "finalizar", "backup", "restaurar", "auditoria", "usuarios", "exportar"]
+    },
+    "supervisor": {
+      "etiqueta": "Supervisor",
+      "permisos": ["crear", "editar", "generarOT", "notificar", "finalizar", "auditoria", "exportar"]
+    },
+    "tecnico": {
+      "etiqueta": "Técnico",
+      "permisos": ["finalizar", "fotos"]
+    }
+  }
+}

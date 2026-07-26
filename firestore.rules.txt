@@ -1,0 +1,85 @@
+rules_version = '2';
+
+// ============================================================
+// REGLAS DE PERMISOS — GESTOR RUTINA 2026
+// Pega este contenido en Firebase Console > Firestore Database
+// > Reglas, y publica los cambios.
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function miUsuario() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid));
+    }
+
+    function miRol() {
+      return miUsuario().data.rol;
+    }
+
+    function estoyAprobado() {
+      return estaAutenticado() &&
+             exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+             miUsuario().data.aprobado == true;
+    }
+
+    function soyAdmin() {
+      return estoyAprobado() && miRol() == 'admin';
+    }
+
+    function soySupervisorOAdmin() {
+      return estoyAprobado() && (miRol() == 'admin' || miRol() == 'supervisor');
+    }
+
+    // -------- USUARIOS Y ROLES --------
+    match /usuarios/{uid} {
+      // Cualquier usuario autenticado puede crear SU PROPIO registro
+      // inicial (queda con rol 'tecnico' y aprobado=false por defecto).
+      allow create: if estaAutenticado() && request.auth.uid == uid
+                    && request.resource.data.rol == 'tecnico'
+                    && request.resource.data.aprobado == false;
+      // Cada usuario puede leer su propio registro; el admin puede leer todos.
+      allow read: if estaAutenticado() && (request.auth.uid == uid || soyAdmin());
+      // Solo el admin puede aprobar usuarios o cambiar roles.
+      allow update: if soyAdmin();
+      allow delete: if soyAdmin();
+    }
+
+    // -------- SOLICITUDES DE MANTENIMIENTO --------
+    match /mantenimientos/{id} {
+      allow read: if estoyAprobado();
+      allow create: if soySupervisorOAdmin();
+      allow update: if soySupervisorOAdmin() ||
+                    (estoyAprobado() && miRol() == 'tecnico'
+                     && request.resource.data.diff(resource.data).affectedKeys()
+                        .hasOnly(['estado','eficaz','fotosDespues','fotosAntes','ultimaModificacion','modificadoPor']));
+      allow delete: if soyAdmin();
+    }
+
+    // -------- FOTOS (evidencias) guardadas en la base de datos --------
+    match /fotos/{id} {
+      allow read: if estoyAprobado();
+      allow create: if estoyAprobado();
+      allow delete: if soySupervisorOAdmin();
+      allow update: if false;
+    }
+
+    // -------- AUDITORÍA --------
+    match /auditoria/{id} {
+      allow read: if soySupervisorOAdmin();
+      allow create: if estoyAprobado();
+      allow update, delete: if false;
+    }
+
+    // -------- RESPALDOS EN LA NUBE --------
+    match /backups/{id} {
+      allow read: if soyAdmin();
+      allow create: if soyAdmin();
+      allow update, delete: if false;
+    }
+  }
+}
